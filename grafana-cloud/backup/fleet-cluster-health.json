@@ -1,0 +1,1618 @@
+{
+  "meta": {
+    "type": "db",
+    "canSave": false,
+    "canEdit": false,
+    "canAdmin": false,
+    "canStar": true,
+    "canDelete": false,
+    "slug": "fleet-cluster-health-and-alerts-overview",
+    "url": "/d/fleet-cluster-health/fleet-cluster-health-and-alerts-overview",
+    "expires": "0001-01-01T00:00:00Z",
+    "created": "2026-10-22T13:35:38Z",
+    "updated": "2026-10-22T13:35:38Z",
+    "updatedBy": "Anonymous",
+    "createdBy": "Anonymous",
+    "version": 1,
+    "hasAcl": false,
+    "isFolder": false,
+    "apiVersion": "v0alpha1",
+    "folderId": 0,
+    "folderUid": "",
+    "folderTitle": "General",
+    "folderUrl": "",
+    "provisioned": false,
+    "provisionedExternalId": "",
+    "annotationsPermissions": {
+      "dashboard": {
+        "canAdd": false,
+        "canEdit": false,
+        "canDelete": false
+      }
+    }
+  },
+  "dashboard": {
+    "annotations": {
+      "list": []
+    },
+    "description": "Are clusters healthy and which alerts are firing? Built on Giant Swarm aggregated metrics (grafanacloud-giantswarm-prom).",
+    "graphTooltip": 1,
+    "id": 1074783341309952,
+    "links": [
+      {
+        "icon": "bolt",
+        "title": "Alert rules",
+        "type": "link",
+        "url": "/alerting/list"
+      }
+    ],
+    "panels": [
+      {
+        "collapsed": false,
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 0
+        },
+        "id": 1,
+        "panels": [],
+        "title": "Fleet health summary",
+        "type": "row"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "description": "Clusters known to the fleet (management + workload) matching the filters.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "blue",
+                  "value": null
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 3,
+          "x": 0,
+          "y": 1
+        },
+        "id": 2,
+        "options": {
+          "colorMode": "background",
+          "graphMode": "none",
+          "justifyMode": "center",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "textMode": "value"
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "count(aggregation:giantswarm:cluster_info{installation=~\"${installation:regex}\",customer=~\"${customer:regex}\",cluster_type=~\"${cluster_type:regex}\",cluster_id=~\"${cluster_id:regex}\"}) or vector(0)",
+            "instant": true,
+            "range": false,
+            "refId": "A"
+          }
+        ],
+        "title": "Clusters",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "description": "Clusters whose Kubernetes API server is reported up.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 3,
+          "x": 3,
+          "y": 1
+        },
+        "id": 3,
+        "options": {
+          "colorMode": "background",
+          "graphMode": "none",
+          "justifyMode": "center",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "textMode": "value"
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "count(aggregation:kubernetes:up_bool{installation=~\"${installation:regex}\",customer=~\"${customer:regex}\",cluster_type=~\"${cluster_type:regex}\",cluster_id=~\"${cluster_id:regex}\"} == 1) or vector(0)",
+            "instant": true,
+            "range": false,
+            "refId": "A"
+          }
+        ],
+        "title": "API server up",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "description": "Clusters whose Kubernetes API server is reported down.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 3,
+          "x": 6,
+          "y": 1
+        },
+        "id": 4,
+        "options": {
+          "colorMode": "background",
+          "graphMode": "none",
+          "justifyMode": "center",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "textMode": "value"
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "count(aggregation:kubernetes:up_bool{installation=~\"${installation:regex}\",customer=~\"${customer:regex}\",cluster_type=~\"${cluster_type:regex}\",cluster_id=~\"${cluster_id:regex}\"} == 0) or vector(0)",
+            "instant": true,
+            "range": false,
+            "refId": "A"
+          }
+        ],
+        "title": "API server down",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "description": "Clusters present in cluster_info but not reporting the API-server health metric (monitoring gap, being created/deleted, or unmonitored).",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 3,
+          "x": 9,
+          "y": 1
+        },
+        "id": 5,
+        "options": {
+          "colorMode": "background",
+          "graphMode": "none",
+          "justifyMode": "center",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "textMode": "value"
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "count(aggregation:giantswarm:cluster_info{installation=~\"${installation:regex}\",customer=~\"${customer:regex}\",cluster_type=~\"${cluster_type:regex}\",cluster_id=~\"${cluster_id:regex}\"} unless on (installation, cluster_id) aggregation:kubernetes:up_bool) or vector(0)",
+            "instant": true,
+            "range": false,
+            "refId": "A"
+          }
+        ],
+        "title": "No health data",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "description": "Total NotReady nodes across the selected clusters.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 3,
+          "x": 12,
+          "y": 1
+        },
+        "id": 6,
+        "options": {
+          "colorMode": "background",
+          "graphMode": "none",
+          "justifyMode": "center",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "textMode": "value"
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "sum(aggregation:kubernetes:node_not_ready_total{installation=~\"${installation:regex}\",customer=~\"${customer:regex}\",cluster_type=~\"${cluster_type:regex}\",cluster_id=~\"${cluster_id:regex}\"}) or vector(0)",
+            "instant": true,
+            "range": false,
+            "refId": "A"
+          }
+        ],
+        "title": "Nodes not ready",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "description": "Nodes reporting memory, disk or PID pressure.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "orange",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 3,
+          "x": 15,
+          "y": 1
+        },
+        "id": 7,
+        "options": {
+          "colorMode": "background",
+          "graphMode": "none",
+          "justifyMode": "center",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "textMode": "value"
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "sum({__name__=~\"aggregation:kubernetes:node_(memory|disk|pid)_pressure_total\",installation=~\"${installation:regex}\",customer=~\"${customer:regex}\",cluster_type=~\"${cluster_type:regex}\",cluster_id=~\"${cluster_id:regex}\"}) or vector(0)",
+            "instant": true,
+            "range": false,
+            "refId": "A"
+          }
+        ],
+        "title": "Nodes under pressure",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "description": "Alerts with severity=page currently firing (Heartbeat/Watchdog/Inhibition helper alerts excluded).",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 3,
+          "x": 18,
+          "y": 1
+        },
+        "id": 8,
+        "options": {
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "textMode": "value"
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "count(aggregation:prometheus:alerts{installation=~\"${installation:regex}\",customer=~\"${customer:regex}\",cluster_type=~\"${cluster_type:regex}\",cluster_id=~\"${cluster_id:regex}\",severity=\"page\",alertname!~\"Heartbeat|Watchdog|Inhibition.*\"}) or vector(0)",
+            "instant": true,
+            "range": false,
+            "refId": "A"
+          }
+        ],
+        "title": "Paging alerts firing",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "description": "Clusters with at least one paging alert firing.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 3,
+          "x": 21,
+          "y": 1
+        },
+        "id": 9,
+        "options": {
+          "colorMode": "background",
+          "graphMode": "none",
+          "justifyMode": "center",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "textMode": "value"
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "count(count by (installation, cluster_id) (aggregation:prometheus:alerts{installation=~\"${installation:regex}\",customer=~\"${customer:regex}\",cluster_type=~\"${cluster_type:regex}\",cluster_id=~\"${cluster_id:regex}\",severity=\"page\",alertname!~\"Heartbeat|Watchdog|Inhibition.*\"})) or vector(0)",
+            "instant": true,
+            "range": false,
+            "refId": "A"
+          }
+        ],
+        "title": "Clusters with paging alerts",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "description": "One row per cluster, sorted by paging alerts. API server: UP/DOWN/NO DATA. Pressure = nodes with memory/disk/PID pressure. Use column filters to narrow down.",
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "align": "auto",
+              "filterable": true
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "API server"
+              },
+              "properties": [
+                {
+                  "id": "custom.cellOptions",
+                  "value": {
+                    "type": "color-background"
+                  }
+                },
+                {
+                  "id": "mappings",
+                  "value": [
+                    {
+                      "options": {
+                        "0": {
+                          "color": "red",
+                          "index": 0,
+                          "text": "DOWN"
+                        },
+                        "1": {
+                          "color": "green",
+                          "index": 1,
+                          "text": "UP"
+                        }
+                      },
+                      "type": "value"
+                    },
+                    {
+                      "options": {
+                        "match": "null",
+                        "result": {
+                          "color": "orange",
+                          "index": 2,
+                          "text": "NO DATA"
+                        }
+                      },
+                      "type": "special"
+                    }
+                  ]
+                },
+                {
+                  "id": "noValue",
+                  "value": "NO DATA"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Paging alerts"
+              },
+              "properties": [
+                {
+                  "id": "custom.cellOptions",
+                  "value": {
+                    "type": "color-background"
+                  }
+                },
+                {
+                  "id": "noValue",
+                  "value": "0"
+                },
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "thresholds"
+                  }
+                },
+                {
+                  "id": "thresholds",
+                  "value": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "transparent",
+                        "value": null
+                      },
+                      {
+                        "color": "red",
+                        "value": 1
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Notify/ticket alerts"
+              },
+              "properties": [
+                {
+                  "id": "custom.cellOptions",
+                  "value": {
+                    "type": "color-text"
+                  }
+                },
+                {
+                  "id": "noValue",
+                  "value": "0"
+                },
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "thresholds"
+                  }
+                },
+                {
+                  "id": "thresholds",
+                  "value": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "text",
+                        "value": null
+                      },
+                      {
+                        "color": "yellow",
+                        "value": 1
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Nodes not ready"
+              },
+              "properties": [
+                {
+                  "id": "custom.cellOptions",
+                  "value": {
+                    "type": "color-background"
+                  }
+                },
+                {
+                  "id": "noValue",
+                  "value": "0"
+                },
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "thresholds"
+                  }
+                },
+                {
+                  "id": "thresholds",
+                  "value": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "transparent",
+                        "value": null
+                      },
+                      {
+                        "color": "red",
+                        "value": 1
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Nodes under pressure"
+              },
+              "properties": [
+                {
+                  "id": "custom.cellOptions",
+                  "value": {
+                    "type": "color-background"
+                  }
+                },
+                {
+                  "id": "noValue",
+                  "value": "0"
+                },
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "thresholds"
+                  }
+                },
+                {
+                  "id": "thresholds",
+                  "value": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "transparent",
+                        "value": null
+                      },
+                      {
+                        "color": "orange",
+                        "value": 1
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Pods not ready"
+              },
+              "properties": [
+                {
+                  "id": "custom.cellOptions",
+                  "value": {
+                    "type": "color-text"
+                  }
+                },
+                {
+                  "id": "noValue",
+                  "value": "0"
+                },
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "thresholds"
+                  }
+                },
+                {
+                  "id": "thresholds",
+                  "value": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "text",
+                        "value": null
+                      },
+                      {
+                        "color": "yellow",
+                        "value": 1
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 12,
+          "w": 24,
+          "x": 0,
+          "y": 5
+        },
+        "id": 10,
+        "options": {
+          "cellHeight": "sm",
+          "footer": {
+            "show": false
+          },
+          "showHeader": true
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "max by (installation, cluster_id, cluster_type, customer, provider) (aggregation:giantswarm:cluster_info{installation=~\"${installation:regex}\",customer=~\"${customer:regex}\",cluster_type=~\"${cluster_type:regex}\",cluster_id=~\"${cluster_id:regex}\"})",
+            "format": "table",
+            "instant": true,
+            "range": false,
+            "refId": "A"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "max by (installation, cluster_id, cluster_type, customer, provider) (aggregation:kubernetes:up_bool{installation=~\"${installation:regex}\",customer=~\"${customer:regex}\",cluster_type=~\"${cluster_type:regex}\",cluster_id=~\"${cluster_id:regex}\"})",
+            "format": "table",
+            "instant": true,
+            "range": false,
+            "refId": "B"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "sum by (installation, cluster_id, cluster_type, customer, provider) (aggregation:kubernetes:node_total{installation=~\"${installation:regex}\",customer=~\"${customer:regex}\",cluster_type=~\"${cluster_type:regex}\",cluster_id=~\"${cluster_id:regex}\"})",
+            "format": "table",
+            "instant": true,
+            "range": false,
+            "refId": "C"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "sum by (installation, cluster_id, cluster_type, customer, provider) (aggregation:kubernetes:node_not_ready_total{installation=~\"${installation:regex}\",customer=~\"${customer:regex}\",cluster_type=~\"${cluster_type:regex}\",cluster_id=~\"${cluster_id:regex}\"})",
+            "format": "table",
+            "instant": true,
+            "range": false,
+            "refId": "D"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "sum by (installation, cluster_id, cluster_type, customer, provider) ({__name__=~\"aggregation:kubernetes:node_(memory|disk|pid)_pressure_total\",installation=~\"${installation:regex}\",customer=~\"${customer:regex}\",cluster_type=~\"${cluster_type:regex}\",cluster_id=~\"${cluster_id:regex}\"})",
+            "format": "table",
+            "instant": true,
+            "range": false,
+            "refId": "E"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "sum by (installation, cluster_id, cluster_type, customer, provider) (aggregation:kubernetes:pod_status_not_ready_total{installation=~\"${installation:regex}\",customer=~\"${customer:regex}\",cluster_type=~\"${cluster_type:regex}\",cluster_id=~\"${cluster_id:regex}\"})",
+            "format": "table",
+            "instant": true,
+            "range": false,
+            "refId": "F"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "count by (installation, cluster_id, cluster_type, customer, provider) (aggregation:prometheus:alerts{installation=~\"${installation:regex}\",customer=~\"${customer:regex}\",cluster_type=~\"${cluster_type:regex}\",cluster_id=~\"${cluster_id:regex}\",severity=\"page\",alertname!~\"Heartbeat|Watchdog|Inhibition.*\"})",
+            "format": "table",
+            "instant": true,
+            "range": false,
+            "refId": "G"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "count by (installation, cluster_id, cluster_type, customer, provider) (aggregation:prometheus:alerts{installation=~\"${installation:regex}\",customer=~\"${customer:regex}\",cluster_type=~\"${cluster_type:regex}\",cluster_id=~\"${cluster_id:regex}\",severity=~\"notify|ticket\",alertname!~\"Heartbeat|Watchdog|Inhibition.*\"})",
+            "format": "table",
+            "instant": true,
+            "range": false,
+            "refId": "H"
+          }
+        ],
+        "title": "Cluster health",
+        "transformations": [
+          {
+            "id": "merge",
+            "options": {}
+          },
+          {
+            "id": "organize",
+            "options": {
+              "excludeByName": {
+                "Time": true,
+                "Value #A": true
+              },
+              "indexByName": {
+                "Value #B": 5,
+                "Value #C": 8,
+                "Value #D": 9,
+                "Value #E": 10,
+                "Value #F": 11,
+                "Value #G": 6,
+                "Value #H": 7,
+                "cluster_id": 1,
+                "cluster_type": 2,
+                "customer": 3,
+                "installation": 0,
+                "provider": 4
+              },
+              "renameByName": {
+                "Value #B": "API server",
+                "Value #C": "Nodes",
+                "Value #D": "Nodes not ready",
+                "Value #E": "Nodes under pressure",
+                "Value #F": "Pods not ready",
+                "Value #G": "Paging alerts",
+                "Value #H": "Notify/ticket alerts",
+                "cluster_id": "Cluster",
+                "cluster_type": "Type",
+                "customer": "Customer",
+                "installation": "Installation",
+                "provider": "Provider"
+              }
+            }
+          },
+          {
+            "id": "sortBy",
+            "options": {
+              "sort": [
+                {
+                  "desc": true,
+                  "field": "Paging alerts"
+                }
+              ]
+            }
+          }
+        ],
+        "type": "table"
+      },
+      {
+        "collapsed": false,
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 17
+        },
+        "id": 11,
+        "panels": [],
+        "title": "Ongoing alerts",
+        "type": "row"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "description": "Alerts currently firing on the selected clusters, filtered by the Alert severity variable. Heartbeat/Watchdog/Inhibition helper alerts excluded. Instances = firing alert instances grouped into the row.",
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "filterable": true
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Severity"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 90
+                },
+                {
+                  "id": "custom.cellOptions",
+                  "value": {
+                    "type": "color-background"
+                  }
+                },
+                {
+                  "id": "mappings",
+                  "value": [
+                    {
+                      "options": {
+                        "none": {
+                          "color": "blue",
+                          "index": 3
+                        },
+                        "notify": {
+                          "color": "yellow",
+                          "index": 2
+                        },
+                        "page": {
+                          "color": "red",
+                          "index": 0
+                        },
+                        "ticket": {
+                          "color": "orange",
+                          "index": 1
+                        }
+                      },
+                      "type": "value"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 12,
+          "w": 16,
+          "x": 0,
+          "y": 18
+        },
+        "id": 12,
+        "options": {
+          "cellHeight": "sm",
+          "footer": {
+            "show": false
+          },
+          "showHeader": true
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "sum by (severity, alertname, installation, cluster_id, cluster_type, team, topic) (aggregation:prometheus:alerts{installation=~\"${installation:regex}\",customer=~\"${customer:regex}\",cluster_type=~\"${cluster_type:regex}\",cluster_id=~\"${cluster_id:regex}\",severity=~\"${severity:regex}\",alertname!~\"Heartbeat|Watchdog|Inhibition.*\"})",
+            "format": "table",
+            "instant": true,
+            "range": false,
+            "refId": "A"
+          }
+        ],
+        "title": "Firing alerts",
+        "transformations": [
+          {
+            "id": "organize",
+            "options": {
+              "excludeByName": {
+                "Time": true
+              },
+              "indexByName": {
+                "Value": 7,
+                "alertname": 1,
+                "cluster_id": 3,
+                "cluster_type": 4,
+                "installation": 2,
+                "severity": 0,
+                "team": 5,
+                "topic": 6
+              },
+              "renameByName": {
+                "Value": "Instances",
+                "alertname": "Alert",
+                "cluster_id": "Cluster",
+                "cluster_type": "Type",
+                "installation": "Installation",
+                "severity": "Severity",
+                "team": "Team",
+                "topic": "Topic"
+              }
+            }
+          },
+          {
+            "id": "sortBy",
+            "options": {
+              "sort": [
+                {
+                  "desc": false,
+                  "field": "Severity"
+                }
+              ]
+            }
+          }
+        ],
+        "type": "table"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "continuous-YlRd"
+            },
+            "min": 0
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 12,
+          "w": 8,
+          "x": 16,
+          "y": 18
+        },
+        "id": 13,
+        "options": {
+          "displayMode": "gradient",
+          "orientation": "horizontal",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "showUnfilled": true
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "topk(15, count by (alertname) (aggregation:prometheus:alerts{installation=~\"${installation:regex}\",customer=~\"${customer:regex}\",cluster_type=~\"${cluster_type:regex}\",cluster_id=~\"${cluster_id:regex}\",severity=~\"${severity:regex}\",alertname!~\"Heartbeat|Watchdog|Inhibition.*\"}))",
+            "instant": true,
+            "legendFormat": "{{alertname}}",
+            "range": false,
+            "refId": "A"
+          }
+        ],
+        "title": "Top firing alerts",
+        "type": "bargauge"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "drawStyle": "line",
+              "fillOpacity": 15,
+              "lineWidth": 2
+            },
+            "min": 0
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "page"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "red",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "ticket"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "orange",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "notify"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "yellow",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "none"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "blue",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 30
+        },
+        "id": 14,
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "desc"
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "count by (severity) (aggregation:prometheus:alerts{installation=~\"${installation:regex}\",customer=~\"${customer:regex}\",cluster_type=~\"${cluster_type:regex}\",cluster_id=~\"${cluster_id:regex}\",severity=~\"${severity:regex}\",alertname!~\"Heartbeat|Watchdog|Inhibition.*\"})",
+            "legendFormat": "{{severity}}",
+            "refId": "A"
+          }
+        ],
+        "title": "Firing alerts by severity",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "fieldConfig": {
+          "defaults": {},
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 30
+        },
+        "id": 15,
+        "options": {
+          "legend": {
+            "displayMode": "table",
+            "placement": "right",
+            "showLegend": true,
+            "values": [
+              "value"
+            ]
+          },
+          "pieType": "donut",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "count by (team) (aggregation:prometheus:alerts{installation=~\"${installation:regex}\",customer=~\"${customer:regex}\",cluster_type=~\"${cluster_type:regex}\",cluster_id=~\"${cluster_id:regex}\",severity=~\"${severity:regex}\",alertname!~\"Heartbeat|Watchdog|Inhibition.*\"})",
+            "instant": true,
+            "legendFormat": "{{team}}",
+            "range": false,
+            "refId": "A"
+          }
+        ],
+        "title": "Firing alerts by team",
+        "type": "piechart"
+      },
+      {
+        "collapsed": false,
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 38
+        },
+        "id": 16,
+        "panels": [],
+        "title": "Health trends",
+        "type": "row"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "fixedColor": "red",
+              "mode": "fixed"
+            },
+            "custom": {
+              "drawStyle": "line",
+              "fillOpacity": 20,
+              "lineWidth": 2
+            },
+            "decimals": 0,
+            "min": 0
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 39
+        },
+        "id": 17,
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "desc"
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "count(aggregation:kubernetes:up_bool{installation=~\"${installation:regex}\",customer=~\"${customer:regex}\",cluster_type=~\"${cluster_type:regex}\",cluster_id=~\"${cluster_id:regex}\"} == 0) or vector(0)",
+            "legendFormat": "Total down",
+            "refId": "A"
+          }
+        ],
+        "title": "Clusters with API server down",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "drawStyle": "bars",
+              "fillOpacity": 60,
+              "stacking": {
+                "mode": "normal"
+              }
+            },
+            "decimals": 0,
+            "min": 0
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 39
+        },
+        "id": 18,
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "desc"
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "sum by (installation, cluster_id) (aggregation:kubernetes:node_not_ready_total{installation=~\"${installation:regex}\",customer=~\"${customer:regex}\",cluster_type=~\"${cluster_type:regex}\",cluster_id=~\"${cluster_id:regex}\"}) > 0",
+            "legendFormat": "{{installation}}/{{cluster_id}}",
+            "refId": "A"
+          }
+        ],
+        "title": "Nodes not ready per cluster",
+        "type": "timeseries"
+      }
+    ],
+    "refresh": "1m",
+    "schemaVersion": 39,
+    "tags": [
+      "clusters",
+      "health",
+      "alerts",
+      "overview"
+    ],
+    "templating": {
+      "list": [
+        {
+          "allValue": ".*",
+          "current": {
+            "text": [
+              "All"
+            ],
+            "value": [
+              "$__all"
+            ]
+          },
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "definition": "label_values(aggregation:giantswarm:cluster_info, installation)",
+          "includeAll": true,
+          "label": "Installation",
+          "multi": true,
+          "name": "installation",
+          "query": {
+            "query": "label_values(aggregation:giantswarm:cluster_info, installation)",
+            "refId": "v"
+          },
+          "refresh": 2,
+          "sort": 1,
+          "type": "query"
+        },
+        {
+          "allValue": ".*",
+          "current": {
+            "text": [
+              "All"
+            ],
+            "value": [
+              "$__all"
+            ]
+          },
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "definition": "label_values(aggregation:giantswarm:cluster_info{installation=~\"${installation:regex}\"}, customer)",
+          "includeAll": true,
+          "label": "Customer",
+          "multi": true,
+          "name": "customer",
+          "query": {
+            "query": "label_values(aggregation:giantswarm:cluster_info{installation=~\"${installation:regex}\"}, customer)",
+            "refId": "v"
+          },
+          "refresh": 2,
+          "sort": 1,
+          "type": "query"
+        },
+        {
+          "allValue": ".*",
+          "current": {
+            "text": [
+              "All"
+            ],
+            "value": [
+              "$__all"
+            ]
+          },
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "definition": "label_values(aggregation:giantswarm:cluster_info, cluster_type)",
+          "includeAll": true,
+          "label": "Cluster type",
+          "multi": true,
+          "name": "cluster_type",
+          "query": {
+            "query": "label_values(aggregation:giantswarm:cluster_info, cluster_type)",
+            "refId": "v"
+          },
+          "refresh": 2,
+          "sort": 1,
+          "type": "query"
+        },
+        {
+          "allValue": ".*",
+          "current": {
+            "text": [
+              "All"
+            ],
+            "value": [
+              "$__all"
+            ]
+          },
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "definition": "label_values(aggregation:giantswarm:cluster_info{installation=~\"${installation:regex}\",customer=~\"${customer:regex}\",cluster_type=~\"${cluster_type:regex}\"}, cluster_id)",
+          "includeAll": true,
+          "label": "Cluster",
+          "multi": true,
+          "name": "cluster_id",
+          "query": {
+            "query": "label_values(aggregation:giantswarm:cluster_info{installation=~\"${installation:regex}\",customer=~\"${customer:regex}\",cluster_type=~\"${cluster_type:regex}\"}, cluster_id)",
+            "refId": "v"
+          },
+          "refresh": 2,
+          "sort": 1,
+          "type": "query"
+        },
+        {
+          "allValue": ".*",
+          "current": {
+            "text": [
+              "page",
+              "ticket",
+              "notify"
+            ],
+            "value": [
+              "page",
+              "ticket",
+              "notify"
+            ]
+          },
+          "includeAll": true,
+          "label": "Alert severity",
+          "multi": true,
+          "name": "severity",
+          "options": [
+            {
+              "selected": true,
+              "text": "page",
+              "value": "page"
+            },
+            {
+              "selected": true,
+              "text": "ticket",
+              "value": "ticket"
+            },
+            {
+              "selected": true,
+              "text": "notify",
+              "value": "notify"
+            },
+            {
+              "selected": false,
+              "text": "none",
+              "value": "none"
+            }
+          ],
+          "query": "page,ticket,notify,none",
+          "type": "custom"
+        }
+      ]
+    },
+    "time": {
+      "from": "now-6h",
+      "to": "now"
+    },
+    "timezone": "browser",
+    "title": "Fleet Cluster Health & Alerts Overview",
+    "uid": "fleet-cluster-health",
+    "version": 1
+  }
+}

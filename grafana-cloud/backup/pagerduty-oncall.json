@@ -1,0 +1,2812 @@
+{
+  "meta": {
+    "type": "db",
+    "canSave": false,
+    "canEdit": false,
+    "canAdmin": false,
+    "canStar": true,
+    "canDelete": false,
+    "slug": "pagerduty-on-call",
+    "url": "/d/pagerduty-oncall/pagerduty-on-call",
+    "expires": "0001-01-01T00:00:00Z",
+    "created": "2026-11-06T10:13:06Z",
+    "updated": "2026-11-06T11:02:23Z",
+    "updatedBy": "theo@giantswarm.io",
+    "createdBy": "theo@giantswarm.io",
+    "version": 9,
+    "hasAcl": false,
+    "isFolder": false,
+    "apiVersion": "v0alpha1",
+    "folderId": 0,
+    "folderUid": "on-call",
+    "folderTitle": "",
+    "folderUrl": "/dashboards/f/on-call/da39a3e",
+    "provisioned": false,
+    "provisionedExternalId": "",
+    "annotationsPermissions": {
+      "dashboard": {
+        "canAdd": false,
+        "canEdit": false,
+        "canDelete": false
+      }
+    }
+  },
+  "dashboard": {
+    "annotations": {
+      "list": [
+        {
+          "builtIn": 1,
+          "datasource": {
+            "type": "grafana",
+            "uid": "-- Grafana --"
+          },
+          "enable": true,
+          "hide": true,
+          "iconColor": "rgba(0, 211, 255, 1)",
+          "name": "Annotations & Alerts",
+          "type": "dashboard"
+        }
+      ]
+    },
+    "description": "Live PagerDuty data through the Infinity datasource. Incident panels read raw incidents: at most 2,000 per range. Results are cached for 10 minutes.",
+    "editable": true,
+    "fiscalYearStartMonth": 0,
+    "graphTooltip": 1,
+    "id": 1956032426295296,
+    "links": [],
+    "panels": [
+      {
+        "collapsed": false,
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 0
+        },
+        "id": 100,
+        "panels": [],
+        "title": "Overview",
+        "type": "row"
+      },
+      {
+        "datasource": {
+          "type": "datasource",
+          "uid": "-- Dashboard --"
+        },
+        "description": "Computed from the incidents in the Incidents table, with all filters applied.\n\n- **Notifications**: every notification PagerDuty sent to responders. Interruptions count only push, phone and SMS.\n- **Off-hour, Sleep-hour interruptions**: the Interruptions per day panel defines the buckets.\n- **Unacked after 10 min**: incidents that escalated because nobody acknowledged them in time.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "fixedColor": "text",
+              "mode": "fixed"
+            },
+            "decimals": 0,
+            "unit": "none"
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byRegexp",
+                "options": "MTT.*"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "s"
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 20,
+          "x": 0,
+          "y": 1
+        },
+        "id": 1,
+        "options": {
+          "colorMode": "none",
+          "graphMode": "none",
+          "justifyMode": "center",
+          "orientation": "vertical",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "/^(Incidents|Notifications|Off-hour interruptions|Sleep-hour interruptions|Unacked after 10 min)$/",
+            "values": false
+          },
+          "textMode": "value_and_name",
+          "wideLayout": true
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "datasource",
+              "uid": "-- Dashboard --"
+            },
+            "panelId": 13,
+            "refId": "A",
+            "withTransforms": true
+          }
+        ],
+        "title": "Volume",
+        "transformations": [
+          {
+            "id": "groupBy",
+            "options": {
+              "fields": {
+                "all": {
+                  "operation": "groupby"
+                },
+                "id": {
+                  "aggregations": [
+                    "count"
+                  ],
+                  "operation": "aggregate"
+                },
+                "notifications": {
+                  "aggregations": [
+                    "sum"
+                  ],
+                  "operation": "aggregate"
+                },
+                "off": {
+                  "aggregations": [
+                    "sum"
+                  ],
+                  "operation": "aggregate"
+                },
+                "seconds_to_first_ack": {
+                  "aggregations": [
+                    "median",
+                    "p90"
+                  ],
+                  "operation": "aggregate"
+                },
+                "seconds_to_resolve": {
+                  "aggregations": [
+                    "median",
+                    "p90"
+                  ],
+                  "operation": "aggregate"
+                },
+                "sleep": {
+                  "aggregations": [
+                    "sum"
+                  ],
+                  "operation": "aggregate"
+                },
+                "timed_out": {
+                  "aggregations": [
+                    "sum"
+                  ],
+                  "operation": "aggregate"
+                },
+                "unacked": {
+                  "aggregations": [
+                    "sum"
+                  ],
+                  "operation": "aggregate"
+                }
+              }
+            }
+          },
+          {
+            "id": "organize",
+            "options": {
+              "excludeByName": {
+                "all": true
+              },
+              "indexByName": {
+                "id (count)": 0,
+                "notifications (sum)": 5,
+                "off (sum)": 6,
+                "seconds_to_first_ack (median)": 1,
+                "seconds_to_first_ack (p90)": 2,
+                "seconds_to_resolve (median)": 3,
+                "seconds_to_resolve (p90)": 4,
+                "sleep (sum)": 7,
+                "timed_out (sum)": 9,
+                "unacked (sum)": 8
+              },
+              "renameByName": {
+                "id (count)": "Incidents",
+                "notifications (sum)": "Notifications",
+                "off (sum)": "Off-hour interruptions",
+                "seconds_to_first_ack (median)": "MTTA P50",
+                "seconds_to_first_ack (p90)": "MTTA P90",
+                "seconds_to_resolve (median)": "MTTR P50",
+                "seconds_to_resolve (p90)": "MTTR P90",
+                "sleep (sum)": "Sleep-hour interruptions",
+                "timed_out (sum)": "Hit 12h auto-resolve",
+                "unacked (sum)": "Unacked after 10 min"
+              }
+            }
+          }
+        ],
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "pagerduty"
+        },
+        "description": "PagerDuty total: incidents in PagerDuty Analytics for the selected services. It ignores the customer, installation and cluster filters.\n\nWith those filters on All, compare it with Incidents in Overview. A lower Overview count means the range holds more than 2,000 incidents and the incident panels miss the middle of the range.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "fixedColor": "text",
+              "mode": "fixed"
+            },
+            "decimals": 0,
+            "unit": "none"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 4,
+          "x": 20,
+          "y": 1
+        },
+        "id": 9,
+        "options": {
+          "colorMode": "none",
+          "graphMode": "none",
+          "justifyMode": "center",
+          "orientation": "vertical",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "textMode": "value_and_name"
+        },
+        "targets": [
+          {
+            "columns": [
+              {
+                "selector": "total_incident_count",
+                "text": "PagerDuty total",
+                "type": "number"
+              }
+            ],
+            "datasource": {
+              "type": "yesoreyeram-infinity-datasource",
+              "uid": "pagerduty"
+            },
+            "format": "table",
+            "parser": "backend",
+            "refId": "A",
+            "root_selector": "data",
+            "source": "url",
+            "type": "json",
+            "url": "https://api.eu.pagerduty.com/analytics/metrics/incidents/all",
+            "url_options": {
+              "body_content_type": "application/json",
+              "body_type": "raw",
+              "data": "{\"filters\":{\"created_at_start\":\"${__from:date:iso}\",\"created_at_end\":\"${__to:date:iso}\",\"service_ids\":${service:json}},\"time_zone\":\"Europe/Berlin\"}",
+              "method": "POST"
+            }
+          }
+        ],
+        "title": "Coverage",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "type": "datasource",
+          "uid": "-- Dashboard --"
+        },
+        "description": "Computed from the incidents in the Incidents table, with all filters applied.\n\n- **MTTA**: time to acknowledge, from incident creation to the first acknowledgement.\n- **MTTR**: time to resolve, from incident creation to resolution.\n- **P50**: the median. Half of the incidents are faster.\n- **P90**: 90% of the incidents are faster.\n- **Hit 12h auto-resolve**: incidents open for 12 hours or more.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "fixedColor": "text",
+              "mode": "fixed"
+            },
+            "decimals": 0,
+            "unit": "none"
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byRegexp",
+                "options": "MTT.*"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "s"
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 20,
+          "x": 0,
+          "y": 5
+        },
+        "id": 11,
+        "options": {
+          "colorMode": "none",
+          "graphMode": "none",
+          "justifyMode": "center",
+          "orientation": "vertical",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "textMode": "value_and_name",
+          "wideLayout": true
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "datasource",
+              "uid": "-- Dashboard --"
+            },
+            "panelId": 13,
+            "refId": "A",
+            "withTransforms": true
+          }
+        ],
+        "title": "Response",
+        "transformations": [
+          {
+            "id": "groupBy",
+            "options": {
+              "fields": {
+                "all": {
+                  "operation": "groupby"
+                },
+                "seconds_to_first_ack": {
+                  "aggregations": [
+                    "median",
+                    "p90"
+                  ],
+                  "operation": "aggregate"
+                },
+                "seconds_to_resolve": {
+                  "aggregations": [
+                    "median",
+                    "p90"
+                  ],
+                  "operation": "aggregate"
+                },
+                "timed_out": {
+                  "aggregations": [
+                    "sum"
+                  ],
+                  "operation": "aggregate"
+                }
+              }
+            }
+          },
+          {
+            "id": "organize",
+            "options": {
+              "excludeByName": {
+                "all": true
+              },
+              "indexByName": {
+                "seconds_to_first_ack (median)": 0,
+                "seconds_to_first_ack (p90)": 1,
+                "seconds_to_resolve (median)": 2,
+                "seconds_to_resolve (p90)": 3,
+                "timed_out (sum)": 4
+              },
+              "renameByName": {
+                "seconds_to_first_ack (median)": "MTTA P50",
+                "seconds_to_first_ack (p90)": "MTTA P90",
+                "seconds_to_resolve (median)": "MTTR P50",
+                "seconds_to_resolve (p90)": "MTTR P90",
+                "timed_out (sum)": "Hit 12h auto-resolve"
+              }
+            }
+          }
+        ],
+        "type": "stat"
+      },
+      {
+        "collapsed": false,
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 6
+        },
+        "id": 101,
+        "panels": [],
+        "title": "Daily trend",
+        "type": "row"
+      },
+      {
+        "datasource": {
+          "type": "datasource",
+          "uid": "-- Dashboard --"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "drawStyle": "bars",
+              "fillOpacity": 80,
+              "lineWidth": 1,
+              "showPoints": "never",
+              "stacking": {
+                "group": "A",
+                "mode": "normal"
+              }
+            },
+            "displayName": "${__field.labels.service}",
+            "unit": "none"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 9,
+          "w": 12,
+          "x": 0,
+          "y": 7
+        },
+        "id": 2,
+        "options": {
+          "legend": {
+            "calcs": [
+              "sum"
+            ],
+            "displayMode": "table",
+            "placement": "right",
+            "sortBy": "Total",
+            "sortDesc": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "desc"
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "datasource",
+              "uid": "-- Dashboard --"
+            },
+            "panelId": 13,
+            "refId": "A",
+            "withTransforms": true
+          }
+        ],
+        "title": "Incidents per day by service",
+        "transformations": [
+          {
+            "id": "groupBy",
+            "options": {
+              "fields": {
+                "day": {
+                  "operation": "groupby"
+                },
+                "id": {
+                  "aggregations": [
+                    "count"
+                  ],
+                  "operation": "aggregate"
+                },
+                "service": {
+                  "operation": "groupby"
+                }
+              }
+            }
+          },
+          {
+            "id": "convertFieldType",
+            "options": {
+              "conversions": [
+                {
+                  "dateFormat": "YYYY-MM-DD",
+                  "destinationType": "time",
+                  "targetField": "day"
+                }
+              ],
+              "fields": {}
+            }
+          },
+          {
+            "id": "sortBy",
+            "options": {
+              "sort": [
+                {
+                  "field": "day"
+                }
+              ]
+            }
+          },
+          {
+            "id": "partitionByValues",
+            "options": {
+              "fields": [
+                "service"
+              ],
+              "keepFields": false,
+              "naming": {
+                "asLabels": true
+              }
+            }
+          }
+        ],
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "datasource",
+          "uid": "-- Dashboard --"
+        },
+        "description": "Interruptions per day, split by the responder's local time. Interruptions count on the day the incident was created.\n\n- **Interruption**: a push, phone call or SMS to a responder. Email does not count. Notifications within 60 seconds of each other count as one interruption.\n- **Business hours**: weekdays from 08:00 to 18:00.\n- **Off hours**: weekdays from 18:00 to 22:00, and weekends from 08:00 to 22:00.\n- **Sleep hours**: every day from 21:00 to 08:00. PagerDuty's definitions overlap from 21:00 to 22:00.\n- **Time zone**: the responder's PagerDuty profile time zone, or the account time zone when the profile has none.\n\nTo find the impacted service, drag across the bars to zoom in. Then read the Services table in the Drill-down row, and click a service to filter the dashboard to it.\n\nSource: https://docs.pagerduty.com/incident-management/analytics/insights/responder",
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "drawStyle": "bars",
+              "fillOpacity": 80,
+              "lineWidth": 1,
+              "showPoints": "never",
+              "stacking": {
+                "group": "A",
+                "mode": "normal"
+              }
+            },
+            "unit": "none"
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Business hours"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "green",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Off hours"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "orange",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Sleep hours"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "red",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 9,
+          "w": 12,
+          "x": 12,
+          "y": 7
+        },
+        "id": 3,
+        "options": {
+          "legend": {
+            "calcs": [
+              "sum"
+            ],
+            "displayMode": "table",
+            "placement": "right"
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "datasource",
+              "uid": "-- Dashboard --"
+            },
+            "panelId": 13,
+            "refId": "A",
+            "withTransforms": true
+          }
+        ],
+        "title": "Interruptions per day by time of day",
+        "transformations": [
+          {
+            "id": "groupBy",
+            "options": {
+              "fields": {
+                "business": {
+                  "aggregations": [
+                    "sum"
+                  ],
+                  "operation": "aggregate"
+                },
+                "day": {
+                  "operation": "groupby"
+                },
+                "off": {
+                  "aggregations": [
+                    "sum"
+                  ],
+                  "operation": "aggregate"
+                },
+                "sleep": {
+                  "aggregations": [
+                    "sum"
+                  ],
+                  "operation": "aggregate"
+                }
+              }
+            }
+          },
+          {
+            "id": "convertFieldType",
+            "options": {
+              "conversions": [
+                {
+                  "dateFormat": "YYYY-MM-DD",
+                  "destinationType": "time",
+                  "targetField": "day"
+                }
+              ],
+              "fields": {}
+            }
+          },
+          {
+            "id": "sortBy",
+            "options": {
+              "sort": [
+                {
+                  "field": "day"
+                }
+              ]
+            }
+          },
+          {
+            "id": "organize",
+            "options": {
+              "renameByName": {
+                "business (sum)": "Business hours",
+                "off (sum)": "Off hours",
+                "sleep (sum)": "Sleep hours"
+              }
+            }
+          }
+        ],
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "datasource",
+          "uid": "-- Dashboard --"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "drawStyle": "line",
+              "fillOpacity": 0,
+              "lineWidth": 2,
+              "pointSize": 4,
+              "scaleDistribution": {
+                "log": 10,
+                "type": "log"
+              },
+              "showPoints": "always",
+              "spanNulls": true
+            },
+            "unit": "s"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 9,
+          "w": 12,
+          "x": 0,
+          "y": 16
+        },
+        "id": 4,
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom"
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "datasource",
+              "uid": "-- Dashboard --"
+            },
+            "panelId": 13,
+            "refId": "A",
+            "withTransforms": true
+          }
+        ],
+        "title": "Time to acknowledge and resolve, daily P50",
+        "transformations": [
+          {
+            "id": "groupBy",
+            "options": {
+              "fields": {
+                "day": {
+                  "operation": "groupby"
+                },
+                "seconds_to_first_ack": {
+                  "aggregations": [
+                    "median"
+                  ],
+                  "operation": "aggregate"
+                },
+                "seconds_to_resolve": {
+                  "aggregations": [
+                    "median"
+                  ],
+                  "operation": "aggregate"
+                }
+              }
+            }
+          },
+          {
+            "id": "convertFieldType",
+            "options": {
+              "conversions": [
+                {
+                  "dateFormat": "YYYY-MM-DD",
+                  "destinationType": "time",
+                  "targetField": "day"
+                }
+              ],
+              "fields": {}
+            }
+          },
+          {
+            "id": "sortBy",
+            "options": {
+              "sort": [
+                {
+                  "field": "day"
+                }
+              ]
+            }
+          },
+          {
+            "id": "organize",
+            "options": {
+              "renameByName": {
+                "seconds_to_first_ack (median)": "MTTA P50",
+                "seconds_to_resolve (median)": "MTTR P50"
+              }
+            }
+          }
+        ],
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "datasource",
+          "uid": "-- Dashboard --"
+        },
+        "description": "Interruptions grouped by the hour the incident was created, in Europe/Berlin time. The colors use each responder's own time zone, so a red bar at 14:00 means a responder was asleep while Berlin was at work.",
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "fillOpacity": 80,
+              "lineWidth": 1
+            },
+            "unit": "none"
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Business hours"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "green",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Off hours"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "orange",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Sleep hours"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "red",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 9,
+          "w": 12,
+          "x": 12,
+          "y": 16
+        },
+        "id": 12,
+        "options": {
+          "barWidth": 0.9,
+          "groupWidth": 0.8,
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "orientation": "vertical",
+          "showValue": "never",
+          "stacking": "normal",
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          },
+          "xField": "Hour (Berlin)",
+          "xTickLabelRotation": 0,
+          "xTickLabelSpacing": 0
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "datasource",
+              "uid": "-- Dashboard --"
+            },
+            "panelId": 13,
+            "refId": "A",
+            "withTransforms": true
+          }
+        ],
+        "title": "Interruptions by hour of day",
+        "transformations": [
+          {
+            "id": "groupBy",
+            "options": {
+              "fields": {
+                "business": {
+                  "aggregations": [
+                    "sum"
+                  ],
+                  "operation": "aggregate"
+                },
+                "hour": {
+                  "operation": "groupby"
+                },
+                "off": {
+                  "aggregations": [
+                    "sum"
+                  ],
+                  "operation": "aggregate"
+                },
+                "sleep": {
+                  "aggregations": [
+                    "sum"
+                  ],
+                  "operation": "aggregate"
+                }
+              }
+            }
+          },
+          {
+            "id": "sortBy",
+            "options": {
+              "sort": [
+                {
+                  "field": "hour"
+                }
+              ]
+            }
+          },
+          {
+            "id": "organize",
+            "options": {
+              "renameByName": {
+                "business (sum)": "Business hours",
+                "hour": "Hour (Berlin)",
+                "off (sum)": "Off hours",
+                "sleep (sum)": "Sleep hours"
+              }
+            }
+          }
+        ],
+        "type": "barchart"
+      },
+      {
+        "collapsed": false,
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 25
+        },
+        "id": 102,
+        "panels": [],
+        "title": "Drill-down",
+        "type": "row"
+      },
+      {
+        "datasource": {
+          "type": "datasource",
+          "uid": "-- Dashboard --"
+        },
+        "description": "Totals per service. Click a service name to filter the whole dashboard to that service.\n\n- **Business-hour, Off-hour, Sleep-hour**: interruptions in each time-of-day bucket. The Interruptions per day panel defines the buckets.\n- **Unacked >10 min**: incidents that escalated because nobody acknowledged them in time.\n- **Auto-resolved**: incidents closed by Alertmanager or by the 12h auto-resolve, without a human.",
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "align": "auto"
+            },
+            "unit": "none"
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "service"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Service"
+                },
+                {
+                  "id": "links",
+                  "value": [
+                    {
+                      "title": "Filter the dashboard to ${__data.fields.service}",
+                      "url": "/d/pagerduty-oncall/pagerduty-on-call?${__url_time_range}&var-service=${__data.fields.service_id}&${customer:queryparam}&${installation:queryparam}&${cluster_id:queryparam}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "service_id"
+              },
+              "properties": [
+                {
+                  "id": "custom.hidden",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "id (count)"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Incidents"
+                },
+                {
+                  "id": "custom.cellOptions",
+                  "value": {
+                    "mode": "basic",
+                    "type": "gauge"
+                  }
+                },
+                {
+                  "id": "fieldMinMax",
+                  "value": true
+                },
+                {
+                  "id": "min",
+                  "value": 0
+                },
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "continuous-BlYlRd"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "business (sum)"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Business-hour"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "off (sum)"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Off-hour"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "sleep (sum)"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Sleep-hour"
+                },
+                {
+                  "id": "custom.cellOptions",
+                  "value": {
+                    "mode": "basic",
+                    "type": "color-background"
+                  }
+                },
+                {
+                  "id": "thresholds",
+                  "value": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "transparent"
+                      },
+                      {
+                        "color": "orange",
+                        "value": 1
+                      },
+                      {
+                        "color": "red",
+                        "value": 50
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "thresholds"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "unacked (sum)"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Unacked >10 min"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "auto_resolved (sum)"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Auto-resolved"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "seconds_to_first_ack (median)"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "MTTA P50"
+                },
+                {
+                  "id": "unit",
+                  "value": "s"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "seconds_to_resolve (median)"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "MTTR P50"
+                },
+                {
+                  "id": "unit",
+                  "value": "s"
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 24,
+          "x": 0,
+          "y": 26
+        },
+        "id": 5,
+        "options": {
+          "cellHeight": "sm",
+          "showHeader": true
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "datasource",
+              "uid": "-- Dashboard --"
+            },
+            "panelId": 13,
+            "refId": "A",
+            "withTransforms": true
+          }
+        ],
+        "title": "Services",
+        "transformations": [
+          {
+            "id": "groupBy",
+            "options": {
+              "fields": {
+                "auto_resolved": {
+                  "aggregations": [
+                    "sum"
+                  ],
+                  "operation": "aggregate"
+                },
+                "business": {
+                  "aggregations": [
+                    "sum"
+                  ],
+                  "operation": "aggregate"
+                },
+                "id": {
+                  "aggregations": [
+                    "count"
+                  ],
+                  "operation": "aggregate"
+                },
+                "off": {
+                  "aggregations": [
+                    "sum"
+                  ],
+                  "operation": "aggregate"
+                },
+                "seconds_to_first_ack": {
+                  "aggregations": [
+                    "median"
+                  ],
+                  "operation": "aggregate"
+                },
+                "seconds_to_resolve": {
+                  "aggregations": [
+                    "median"
+                  ],
+                  "operation": "aggregate"
+                },
+                "service": {
+                  "operation": "groupby"
+                },
+                "service_id": {
+                  "operation": "groupby"
+                },
+                "sleep": {
+                  "aggregations": [
+                    "sum"
+                  ],
+                  "operation": "aggregate"
+                },
+                "unacked": {
+                  "aggregations": [
+                    "sum"
+                  ],
+                  "operation": "aggregate"
+                }
+              }
+            }
+          },
+          {
+            "id": "sortBy",
+            "options": {
+              "sort": [
+                {
+                  "desc": true,
+                  "field": "sleep (sum)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "organize",
+            "options": {
+              "indexByName": {
+                "auto_resolved (sum)": 6,
+                "business (sum)": 2,
+                "id (count)": 1,
+                "off (sum)": 3,
+                "seconds_to_first_ack (median)": 7,
+                "seconds_to_resolve (median)": 8,
+                "service": 0,
+                "service_id": 9,
+                "sleep (sum)": 4,
+                "unacked (sum)": 5
+              }
+            }
+          }
+        ],
+        "type": "table"
+      },
+      {
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "pagerduty"
+        },
+        "description": "Every loaded incident, sorted by sleep-hour interruptions. All incident panels read this table. Click an incident ID to open it in PagerDuty.\n\n- **Business-hour, Off-hour, Sleep-hour**: interruptions in each time-of-day bucket. The Interruptions per day panel defines the buckets.\n- **Installation, Cluster ID**: parsed from the incident title <installation>[-<cluster_id>] - <alertname>: ... Incidents without that title format show none.\n\nThe table loads the oldest 1,000 and the newest 1,000 incidents of the range. The Coverage panel shows when the range holds more.",
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "align": "auto",
+              "filterable": true
+            },
+            "unit": "none"
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byRegexp",
+                "options": "^(day|hour|all|service_id|timed_out|unacked|auto_resolved)$"
+              },
+              "properties": [
+                {
+                  "id": "custom.hidden",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "created"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Created (Berlin)"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "service"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Service"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "installation"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Installation"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "cluster_id"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Cluster ID"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "alertname"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Alert"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "responders"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Assigned responders"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "sleep"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Sleep-hour"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "off"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Off-hour"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "business"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Business-hour"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "notifications"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Notifications"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "seconds_to_first_ack"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Time to acknowledge"
+                },
+                {
+                  "id": "unit",
+                  "value": "s"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "seconds_to_resolve"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Time to resolve"
+                },
+                {
+                  "id": "unit",
+                  "value": "s"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "id"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Incident"
+                },
+                {
+                  "id": "links",
+                  "value": [
+                    {
+                      "targetBlank": true,
+                      "title": "Open in PagerDuty",
+                      "url": "https://giantswarm.eu.pagerduty.com/incidents/${__value.raw}"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 12,
+          "w": 24,
+          "x": 0,
+          "y": 34
+        },
+        "id": 13,
+        "options": {
+          "cellHeight": "sm",
+          "showHeader": true
+        },
+        "targets": [
+          {
+            "columns": [
+              {
+                "selector": "id",
+                "text": "id",
+                "type": "string"
+              },
+              {
+                "selector": "created",
+                "text": "created",
+                "type": "string"
+              },
+              {
+                "selector": "day",
+                "text": "day",
+                "type": "string"
+              },
+              {
+                "selector": "hour",
+                "text": "hour",
+                "type": "string"
+              },
+              {
+                "selector": "all",
+                "text": "all",
+                "type": "string"
+              },
+              {
+                "selector": "service",
+                "text": "service",
+                "type": "string"
+              },
+              {
+                "selector": "service_id",
+                "text": "service_id",
+                "type": "string"
+              },
+              {
+                "selector": "installation",
+                "text": "installation",
+                "type": "string"
+              },
+              {
+                "selector": "cluster_id",
+                "text": "cluster_id",
+                "type": "string"
+              },
+              {
+                "selector": "alertname",
+                "text": "alertname",
+                "type": "string"
+              },
+              {
+                "selector": "responders",
+                "text": "responders",
+                "type": "string"
+              },
+              {
+                "selector": "seconds_to_first_ack",
+                "text": "seconds_to_first_ack",
+                "type": "number"
+              },
+              {
+                "selector": "seconds_to_resolve",
+                "text": "seconds_to_resolve",
+                "type": "number"
+              },
+              {
+                "selector": "timed_out",
+                "text": "timed_out",
+                "type": "number"
+              },
+              {
+                "selector": "unacked",
+                "text": "unacked",
+                "type": "number"
+              },
+              {
+                "selector": "auto_resolved",
+                "text": "auto_resolved",
+                "type": "number"
+              },
+              {
+                "selector": "notifications",
+                "text": "notifications",
+                "type": "number"
+              },
+              {
+                "selector": "business",
+                "text": "business",
+                "type": "number"
+              },
+              {
+                "selector": "off",
+                "text": "off",
+                "type": "number"
+              },
+              {
+                "selector": "sleep",
+                "text": "sleep",
+                "type": "number"
+              }
+            ],
+            "datasource": {
+              "type": "yesoreyeram-infinity-datasource",
+              "uid": "pagerduty"
+            },
+            "format": "table",
+            "parser": "jq-backend",
+            "refId": "A",
+            "root_selector": "[.data[] | ((.description // \"\") | capture(\"^(?<p>[^ ]+) - (?<a>[A-Za-z0-9_]+)\") // {p: \"\", a: \"other\"}) as $t | ($t.p | split(\"-\")) as $s | {id, created: (.created_at[0:16] | sub(\"T\"; \" \")), day: .created_at[0:10], hour: .created_at[11:13], all: \"all\", service: (.service_name | sub(\"-alertmanager$\"; \"\")), service_id, installation: (if $t.p == \"\" then \"none\" else $s[0] end), cluster_id: (if $t.p == \"\" then \"none\" elif ($s | length) > 1 then ($s[1:] | join(\"-\")) else $s[0] end), alertname: $t.a, responders: ((.assigned_user_names // []) | join(\", \")), seconds_to_first_ack, seconds_to_resolve, timed_out: (if (.seconds_to_resolve // 0) >= 43200 then 1 else 0 end), unacked: (if (.timeout_escalation_count // 0) > 0 then 1 else 0 end), auto_resolved: (if .auto_resolved then 1 else 0 end), notifications: .total_notifications, business: .business_hour_interruptions, off: .off_hour_interruptions, sleep: .sleep_hour_interruptions} | select(.installation | test(\"^(${installation:regex})$\")) | select(.cluster_id | test(\"^(${cluster_id:regex})$\")) | select((\"${customer:raw}\" == \".*\") or (.installation | test(\"^(${customer_installations:regex})$\")))]",
+            "source": "url",
+            "type": "json",
+            "url": "https://api.eu.pagerduty.com/analytics/raw/incidents",
+            "url_options": {
+              "body_content_type": "application/json",
+              "body_type": "raw",
+              "data": "{\"filters\":{\"created_at_start\":\"${__from:date:iso}\",\"created_at_end\":\"${__to:date:iso}\",\"service_ids\":${service:json}},\"limit\":1000,\"order\":\"asc\",\"order_by\":\"created_at\",\"time_zone\":\"Europe/Berlin\"}",
+              "method": "POST"
+            }
+          },
+          {
+            "columns": [
+              {
+                "selector": "id",
+                "text": "id",
+                "type": "string"
+              },
+              {
+                "selector": "created",
+                "text": "created",
+                "type": "string"
+              },
+              {
+                "selector": "day",
+                "text": "day",
+                "type": "string"
+              },
+              {
+                "selector": "hour",
+                "text": "hour",
+                "type": "string"
+              },
+              {
+                "selector": "all",
+                "text": "all",
+                "type": "string"
+              },
+              {
+                "selector": "service",
+                "text": "service",
+                "type": "string"
+              },
+              {
+                "selector": "service_id",
+                "text": "service_id",
+                "type": "string"
+              },
+              {
+                "selector": "installation",
+                "text": "installation",
+                "type": "string"
+              },
+              {
+                "selector": "cluster_id",
+                "text": "cluster_id",
+                "type": "string"
+              },
+              {
+                "selector": "alertname",
+                "text": "alertname",
+                "type": "string"
+              },
+              {
+                "selector": "responders",
+                "text": "responders",
+                "type": "string"
+              },
+              {
+                "selector": "seconds_to_first_ack",
+                "text": "seconds_to_first_ack",
+                "type": "number"
+              },
+              {
+                "selector": "seconds_to_resolve",
+                "text": "seconds_to_resolve",
+                "type": "number"
+              },
+              {
+                "selector": "timed_out",
+                "text": "timed_out",
+                "type": "number"
+              },
+              {
+                "selector": "unacked",
+                "text": "unacked",
+                "type": "number"
+              },
+              {
+                "selector": "auto_resolved",
+                "text": "auto_resolved",
+                "type": "number"
+              },
+              {
+                "selector": "notifications",
+                "text": "notifications",
+                "type": "number"
+              },
+              {
+                "selector": "business",
+                "text": "business",
+                "type": "number"
+              },
+              {
+                "selector": "off",
+                "text": "off",
+                "type": "number"
+              },
+              {
+                "selector": "sleep",
+                "text": "sleep",
+                "type": "number"
+              }
+            ],
+            "datasource": {
+              "type": "yesoreyeram-infinity-datasource",
+              "uid": "pagerduty"
+            },
+            "format": "table",
+            "parser": "jq-backend",
+            "refId": "B",
+            "root_selector": "[.data[] | ((.description // \"\") | capture(\"^(?<p>[^ ]+) - (?<a>[A-Za-z0-9_]+)\") // {p: \"\", a: \"other\"}) as $t | ($t.p | split(\"-\")) as $s | {id, created: (.created_at[0:16] | sub(\"T\"; \" \")), day: .created_at[0:10], hour: .created_at[11:13], all: \"all\", service: (.service_name | sub(\"-alertmanager$\"; \"\")), service_id, installation: (if $t.p == \"\" then \"none\" else $s[0] end), cluster_id: (if $t.p == \"\" then \"none\" elif ($s | length) > 1 then ($s[1:] | join(\"-\")) else $s[0] end), alertname: $t.a, responders: ((.assigned_user_names // []) | join(\", \")), seconds_to_first_ack, seconds_to_resolve, timed_out: (if (.seconds_to_resolve // 0) >= 43200 then 1 else 0 end), unacked: (if (.timeout_escalation_count // 0) > 0 then 1 else 0 end), auto_resolved: (if .auto_resolved then 1 else 0 end), notifications: .total_notifications, business: .business_hour_interruptions, off: .off_hour_interruptions, sleep: .sleep_hour_interruptions} | select(.installation | test(\"^(${installation:regex})$\")) | select(.cluster_id | test(\"^(${cluster_id:regex})$\")) | select((\"${customer:raw}\" == \".*\") or (.installation | test(\"^(${customer_installations:regex})$\")))]",
+            "source": "url",
+            "type": "json",
+            "url": "https://api.eu.pagerduty.com/analytics/raw/incidents",
+            "url_options": {
+              "body_content_type": "application/json",
+              "body_type": "raw",
+              "data": "{\"filters\":{\"created_at_start\":\"${__from:date:iso}\",\"created_at_end\":\"${__to:date:iso}\",\"service_ids\":${service:json}},\"limit\":1000,\"order\":\"desc\",\"order_by\":\"created_at\",\"time_zone\":\"Europe/Berlin\"}",
+              "method": "POST"
+            }
+          }
+        ],
+        "title": "Incidents",
+        "transformations": [
+          {
+            "id": "merge",
+            "options": {}
+          },
+          {
+            "id": "groupBy",
+            "options": {
+              "fields": {
+                "alertname": {
+                  "aggregations": [
+                    "first"
+                  ],
+                  "operation": "aggregate"
+                },
+                "all": {
+                  "aggregations": [
+                    "first"
+                  ],
+                  "operation": "aggregate"
+                },
+                "auto_resolved": {
+                  "aggregations": [
+                    "first"
+                  ],
+                  "operation": "aggregate"
+                },
+                "business": {
+                  "aggregations": [
+                    "first"
+                  ],
+                  "operation": "aggregate"
+                },
+                "cluster_id": {
+                  "aggregations": [
+                    "first"
+                  ],
+                  "operation": "aggregate"
+                },
+                "created": {
+                  "aggregations": [
+                    "first"
+                  ],
+                  "operation": "aggregate"
+                },
+                "day": {
+                  "aggregations": [
+                    "first"
+                  ],
+                  "operation": "aggregate"
+                },
+                "hour": {
+                  "aggregations": [
+                    "first"
+                  ],
+                  "operation": "aggregate"
+                },
+                "id": {
+                  "operation": "groupby"
+                },
+                "installation": {
+                  "aggregations": [
+                    "first"
+                  ],
+                  "operation": "aggregate"
+                },
+                "notifications": {
+                  "aggregations": [
+                    "first"
+                  ],
+                  "operation": "aggregate"
+                },
+                "off": {
+                  "aggregations": [
+                    "first"
+                  ],
+                  "operation": "aggregate"
+                },
+                "responders": {
+                  "aggregations": [
+                    "first"
+                  ],
+                  "operation": "aggregate"
+                },
+                "seconds_to_first_ack": {
+                  "aggregations": [
+                    "first"
+                  ],
+                  "operation": "aggregate"
+                },
+                "seconds_to_resolve": {
+                  "aggregations": [
+                    "first"
+                  ],
+                  "operation": "aggregate"
+                },
+                "service": {
+                  "aggregations": [
+                    "first"
+                  ],
+                  "operation": "aggregate"
+                },
+                "service_id": {
+                  "aggregations": [
+                    "first"
+                  ],
+                  "operation": "aggregate"
+                },
+                "sleep": {
+                  "aggregations": [
+                    "first"
+                  ],
+                  "operation": "aggregate"
+                },
+                "timed_out": {
+                  "aggregations": [
+                    "first"
+                  ],
+                  "operation": "aggregate"
+                },
+                "unacked": {
+                  "aggregations": [
+                    "first"
+                  ],
+                  "operation": "aggregate"
+                }
+              }
+            }
+          },
+          {
+            "id": "organize",
+            "options": {
+              "indexByName": {
+                "alertname (first)": 4,
+                "business (first)": 8,
+                "cluster_id (first)": 3,
+                "created (first)": 0,
+                "id": 12,
+                "installation (first)": 2,
+                "notifications (first)": 9,
+                "off (first)": 7,
+                "responders (first)": 5,
+                "seconds_to_first_ack (first)": 10,
+                "seconds_to_resolve (first)": 11,
+                "service (first)": 1,
+                "sleep (first)": 6
+              },
+              "renameByName": {
+                "alertname (first)": "alertname",
+                "all (first)": "all",
+                "auto_resolved (first)": "auto_resolved",
+                "business (first)": "business",
+                "cluster_id (first)": "cluster_id",
+                "created (first)": "created",
+                "day (first)": "day",
+                "hour (first)": "hour",
+                "installation (first)": "installation",
+                "notifications (first)": "notifications",
+                "off (first)": "off",
+                "responders (first)": "responders",
+                "seconds_to_first_ack (first)": "seconds_to_first_ack",
+                "seconds_to_resolve (first)": "seconds_to_resolve",
+                "service (first)": "service",
+                "service_id (first)": "service_id",
+                "sleep (first)": "sleep",
+                "timed_out (first)": "timed_out",
+                "unacked (first)": "unacked"
+              }
+            }
+          },
+          {
+            "id": "sortBy",
+            "options": {
+              "sort": [
+                {
+                  "desc": true,
+                  "field": "sleep"
+                }
+              ]
+            }
+          }
+        ],
+        "type": "table"
+      },
+      {
+        "collapsed": false,
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 46
+        },
+        "id": 103,
+        "panels": [],
+        "title": "Noise",
+        "type": "row"
+      },
+      {
+        "datasource": {
+          "type": "datasource",
+          "uid": "-- Dashboard --"
+        },
+        "description": "Alert name comes from the incident title.\n\n- **Hit 12h auto-resolve**: incidents open for 12 hours or more.\n- **Sleep-hour**: sleep-hour interruptions.",
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "align": "auto"
+            },
+            "unit": "none"
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "alertname"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Alert"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "id (count)"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Incidents"
+                },
+                {
+                  "id": "custom.cellOptions",
+                  "value": {
+                    "mode": "basic",
+                    "type": "gauge"
+                  }
+                },
+                {
+                  "id": "fieldMinMax",
+                  "value": true
+                },
+                {
+                  "id": "min",
+                  "value": 0
+                },
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "continuous-BlYlRd"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "seconds_to_resolve (median)"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Median duration"
+                },
+                {
+                  "id": "unit",
+                  "value": "s"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "timed_out (sum)"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Hit 12h auto-resolve"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "sleep (sum)"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Sleep-hour"
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 12,
+          "w": 12,
+          "x": 0,
+          "y": 47
+        },
+        "id": 6,
+        "options": {
+          "cellHeight": "sm",
+          "showHeader": true
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "datasource",
+              "uid": "-- Dashboard --"
+            },
+            "panelId": 13,
+            "refId": "A",
+            "withTransforms": true
+          }
+        ],
+        "title": "Top alerts",
+        "transformations": [
+          {
+            "id": "groupBy",
+            "options": {
+              "fields": {
+                "alertname": {
+                  "operation": "groupby"
+                },
+                "id": {
+                  "aggregations": [
+                    "count"
+                  ],
+                  "operation": "aggregate"
+                },
+                "seconds_to_resolve": {
+                  "aggregations": [
+                    "median"
+                  ],
+                  "operation": "aggregate"
+                },
+                "sleep": {
+                  "aggregations": [
+                    "sum"
+                  ],
+                  "operation": "aggregate"
+                },
+                "timed_out": {
+                  "aggregations": [
+                    "sum"
+                  ],
+                  "operation": "aggregate"
+                }
+              }
+            }
+          },
+          {
+            "id": "sortBy",
+            "options": {
+              "sort": [
+                {
+                  "desc": true,
+                  "field": "id (count)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "limit",
+            "options": {
+              "limitField": 20
+            }
+          },
+          {
+            "id": "organize",
+            "options": {
+              "indexByName": {
+                "alertname": 0,
+                "id (count)": 1,
+                "seconds_to_resolve (median)": 2,
+                "sleep (sum)": 4,
+                "timed_out (sum)": 3
+              }
+            }
+          }
+        ],
+        "type": "table"
+      },
+      {
+        "datasource": {
+          "type": "datasource",
+          "uid": "-- Dashboard --"
+        },
+        "description": "Installation and Cluster ID come from the incident title.\n\n- **Hit 12h auto-resolve**: incidents open for 12 hours or more.\n- **Sleep-hour**: sleep-hour interruptions.",
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "align": "auto"
+            },
+            "unit": "none"
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "installation"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Installation"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "cluster_id"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Cluster ID"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "id (count)"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Incidents"
+                },
+                {
+                  "id": "custom.cellOptions",
+                  "value": {
+                    "mode": "basic",
+                    "type": "gauge"
+                  }
+                },
+                {
+                  "id": "fieldMinMax",
+                  "value": true
+                },
+                {
+                  "id": "min",
+                  "value": 0
+                },
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "continuous-BlYlRd"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "alertname (distinctCount)"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Distinct alerts"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "timed_out (sum)"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Hit 12h auto-resolve"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "sleep (sum)"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Sleep-hour"
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 12,
+          "w": 12,
+          "x": 12,
+          "y": 47
+        },
+        "id": 7,
+        "options": {
+          "cellHeight": "sm",
+          "showHeader": true
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "datasource",
+              "uid": "-- Dashboard --"
+            },
+            "panelId": 13,
+            "refId": "A",
+            "withTransforms": true
+          }
+        ],
+        "title": "Top clusters",
+        "transformations": [
+          {
+            "id": "groupBy",
+            "options": {
+              "fields": {
+                "alertname": {
+                  "aggregations": [
+                    "distinctCount"
+                  ],
+                  "operation": "aggregate"
+                },
+                "cluster_id": {
+                  "operation": "groupby"
+                },
+                "id": {
+                  "aggregations": [
+                    "count"
+                  ],
+                  "operation": "aggregate"
+                },
+                "installation": {
+                  "operation": "groupby"
+                },
+                "sleep": {
+                  "aggregations": [
+                    "sum"
+                  ],
+                  "operation": "aggregate"
+                },
+                "timed_out": {
+                  "aggregations": [
+                    "sum"
+                  ],
+                  "operation": "aggregate"
+                }
+              }
+            }
+          },
+          {
+            "id": "sortBy",
+            "options": {
+              "sort": [
+                {
+                  "desc": true,
+                  "field": "id (count)"
+                }
+              ]
+            }
+          },
+          {
+            "id": "limit",
+            "options": {
+              "limitField": 20
+            }
+          },
+          {
+            "id": "organize",
+            "options": {
+              "indexByName": {
+                "alertname (distinctCount)": 3,
+                "cluster_id": 1,
+                "id (count)": 2,
+                "installation": 0,
+                "sleep (sum)": 5,
+                "timed_out (sum)": 4
+              }
+            }
+          }
+        ],
+        "type": "table"
+      },
+      {
+        "datasource": {
+          "type": "datasource",
+          "uid": "-- Dashboard --"
+        },
+        "description": "Time from creation to resolve, in 15-minute buckets. Spikes at 15 minutes match the Alertmanager group_interval. Spikes at 12 hours match the PagerDuty auto-resolve.",
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "fillOpacity": 80,
+              "lineWidth": 1
+            },
+            "unit": "s"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 9,
+          "w": 24,
+          "x": 0,
+          "y": 59
+        },
+        "id": 8,
+        "options": {
+          "bucketOffset": 0,
+          "bucketSize": 900,
+          "combine": false,
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": false
+          }
+        },
+        "targets": [
+          {
+            "datasource": {
+              "type": "datasource",
+              "uid": "-- Dashboard --"
+            },
+            "panelId": 13,
+            "refId": "A",
+            "withTransforms": true
+          }
+        ],
+        "title": "Incident duration",
+        "transformations": [
+          {
+            "id": "filterFieldsByName",
+            "options": {
+              "include": {
+                "names": [
+                  "seconds_to_resolve"
+                ]
+              }
+            }
+          },
+          {
+            "id": "organize",
+            "options": {
+              "renameByName": {
+                "seconds_to_resolve": "Duration"
+              }
+            }
+          }
+        ],
+        "type": "histogram"
+      },
+      {
+        "collapsed": true,
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 68
+        },
+        "id": 104,
+        "panels": [
+          {
+            "datasource": {
+              "type": "yesoreyeram-infinity-datasource",
+              "uid": "pagerduty"
+            },
+            "description": "PagerDuty Analytics per responder, for all services. The dashboard filters do not apply here. Interruptions use each responder's local time.",
+            "fieldConfig": {
+              "defaults": {
+                "custom": {
+                  "align": "auto"
+                },
+                "unit": "none"
+              },
+              "overrides": [
+                {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "On-call time"
+                  },
+                  "properties": [
+                    {
+                      "id": "unit",
+                      "value": "s"
+                    }
+                  ]
+                },
+                {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "MTTA mean"
+                  },
+                  "properties": [
+                    {
+                      "id": "unit",
+                      "value": "s"
+                    }
+                  ]
+                },
+                {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "Sleep hours"
+                  },
+                  "properties": [
+                    {
+                      "id": "custom.cellOptions",
+                      "value": {
+                        "mode": "basic",
+                        "type": "color-background"
+                      }
+                    },
+                    {
+                      "id": "thresholds",
+                      "value": {
+                        "mode": "absolute",
+                        "steps": [
+                          {
+                            "color": "transparent"
+                          },
+                          {
+                            "color": "orange",
+                            "value": 1
+                          },
+                          {
+                            "color": "red",
+                            "value": 10
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "color",
+                      "value": {
+                        "mode": "thresholds"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "gridPos": {
+              "h": 12,
+              "w": 24,
+              "x": 0,
+              "y": 69
+            },
+            "id": 10,
+            "options": {
+              "cellHeight": "sm",
+              "showHeader": true
+            },
+            "targets": [
+              {
+                "columns": [
+                  {
+                    "selector": "responder_name",
+                    "text": "Responder",
+                    "type": "string"
+                  },
+                  {
+                    "selector": "total_incident_count",
+                    "text": "Incidents",
+                    "type": "number"
+                  },
+                  {
+                    "selector": "total_interruptions",
+                    "text": "Interruptions",
+                    "type": "number"
+                  },
+                  {
+                    "selector": "total_business_hour_interruptions",
+                    "text": "Business hours",
+                    "type": "number"
+                  },
+                  {
+                    "selector": "total_off_hour_interruptions",
+                    "text": "Off hours",
+                    "type": "number"
+                  },
+                  {
+                    "selector": "total_sleep_hour_interruptions",
+                    "text": "Sleep hours",
+                    "type": "number"
+                  },
+                  {
+                    "selector": "total_seconds_on_call",
+                    "text": "On-call time",
+                    "type": "number"
+                  },
+                  {
+                    "selector": "mean_time_to_acknowledge_seconds",
+                    "text": "MTTA mean",
+                    "type": "number"
+                  },
+                  {
+                    "selector": "total_incidents_timeout_escalated_from",
+                    "text": "Unacked after 10 min",
+                    "type": "number"
+                  }
+                ],
+                "datasource": {
+                  "type": "yesoreyeram-infinity-datasource",
+                  "uid": "pagerduty"
+                },
+                "filterExpression": "Incidents > 0",
+                "format": "table",
+                "parser": "backend",
+                "refId": "A",
+                "root_selector": "data",
+                "source": "url",
+                "type": "json",
+                "url": "https://api.eu.pagerduty.com/analytics/metrics/responders/teams",
+                "url_options": {
+                  "body_content_type": "application/json",
+                  "body_type": "raw",
+                  "data": "{\"filters\":{\"date_range_start\":\"${__from:date:iso}\",\"date_range_end\":\"${__to:date:iso}\"},\"time_zone\":\"Europe/Berlin\"}",
+                  "method": "POST"
+                }
+              }
+            ],
+            "title": "Responder load",
+            "transformations": [
+              {
+                "id": "sortBy",
+                "options": {
+                  "sort": [
+                    {
+                      "desc": true,
+                      "field": "Sleep hours"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "organize",
+                "options": {
+                  "indexByName": {
+                    "Business hours": 3,
+                    "Incidents": 1,
+                    "Interruptions": 2,
+                    "MTTA mean": 7,
+                    "Off hours": 4,
+                    "On-call time": 8,
+                    "Responder": 0,
+                    "Sleep hours": 5,
+                    "Unacked after 10 min": 6
+                  }
+                }
+              }
+            ],
+            "type": "table"
+          }
+        ],
+        "title": "Responders",
+        "type": "row"
+      }
+    ],
+    "refresh": "",
+    "schemaVersion": 42,
+    "tags": [
+      "pagerduty",
+      "on-call",
+      "alert-fatigue"
+    ],
+    "templating": {
+      "list": [
+        {
+          "current": {
+            "selected": true,
+            "text": [
+              "All"
+            ],
+            "value": [
+              "$__all"
+            ]
+          },
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "pagerduty"
+          },
+          "includeAll": true,
+          "label": "Service",
+          "multi": true,
+          "name": "service",
+          "options": [],
+          "query": {
+            "infinityQuery": {
+              "columns": [
+                {
+                  "selector": "name",
+                  "text": "__text",
+                  "type": "string"
+                },
+                {
+                  "selector": "id",
+                  "text": "__value",
+                  "type": "string"
+                }
+              ],
+              "filterExpression": "!([__text] =~ '^zz-test')",
+              "format": "table",
+              "parser": "backend",
+              "refId": "variable",
+              "root_selector": "services",
+              "source": "url",
+              "type": "json",
+              "url": "https://api.eu.pagerduty.com/services?limit=100",
+              "url_options": {
+                "method": "GET"
+              }
+            },
+            "queryType": "infinity"
+          },
+          "refresh": 1,
+          "sort": 1,
+          "type": "query"
+        },
+        {
+          "allValue": ".*",
+          "current": {
+            "selected": true,
+            "text": [
+              "All"
+            ],
+            "value": [
+              "$__all"
+            ]
+          },
+          "datasource": {
+            "type": "prometheus",
+            "uid": "000000006"
+          },
+          "definition": "label_values(aggregation:giantswarm:cluster_info, customer)",
+          "includeAll": true,
+          "label": "Customer",
+          "multi": true,
+          "name": "customer",
+          "options": [],
+          "query": "label_values(aggregation:giantswarm:cluster_info, customer)",
+          "refresh": 2,
+          "sort": 1,
+          "type": "query"
+        },
+        {
+          "allValue": ".*",
+          "current": {
+            "selected": true,
+            "text": [
+              "All"
+            ],
+            "value": [
+              "$__all"
+            ]
+          },
+          "datasource": {
+            "type": "prometheus",
+            "uid": "000000006"
+          },
+          "definition": "label_values(aggregation:giantswarm:cluster_info{customer=~\"$customer\"}, installation)",
+          "includeAll": true,
+          "label": "Installation",
+          "multi": true,
+          "name": "installation",
+          "options": [],
+          "query": "label_values(aggregation:giantswarm:cluster_info{customer=~\"$customer\"}, installation)",
+          "refresh": 2,
+          "sort": 1,
+          "type": "query"
+        },
+        {
+          "allValue": ".*",
+          "current": {
+            "selected": true,
+            "text": [
+              "All"
+            ],
+            "value": [
+              "$__all"
+            ]
+          },
+          "datasource": {
+            "type": "prometheus",
+            "uid": "000000006"
+          },
+          "definition": "label_values(aggregation:giantswarm:cluster_info{customer=~\"$customer\", installation=~\"$installation\"}, cluster_id)",
+          "includeAll": true,
+          "label": "Cluster ID",
+          "multi": true,
+          "name": "cluster_id",
+          "options": [],
+          "query": "label_values(aggregation:giantswarm:cluster_info{customer=~\"$customer\", installation=~\"$installation\"}, cluster_id)",
+          "refresh": 2,
+          "sort": 1,
+          "type": "query"
+        },
+        {
+          "current": {
+            "selected": true,
+            "text": [
+              "All"
+            ],
+            "value": [
+              "$__all"
+            ]
+          },
+          "datasource": {
+            "type": "prometheus",
+            "uid": "000000006"
+          },
+          "definition": "label_values(aggregation:giantswarm:cluster_info{customer=~\"$customer\"}, installation)",
+          "description": "Installations of the selected customers. Used by the incident filter.",
+          "hide": 2,
+          "includeAll": true,
+          "label": "Customer installations",
+          "multi": true,
+          "name": "customer_installations",
+          "options": [],
+          "query": "label_values(aggregation:giantswarm:cluster_info{customer=~\"$customer\"}, installation)",
+          "refresh": 2,
+          "sort": 1,
+          "type": "query"
+        }
+      ]
+    },
+    "time": {
+      "from": "now-30d",
+      "to": "now"
+    },
+    "timepicker": {},
+    "timezone": "Europe/Berlin",
+    "title": "PagerDuty on-call",
+    "uid": "pagerduty-oncall",
+    "version": 9,
+    "weekStart": ""
+  }
+}
