@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Changed
 
+- Envoy Gateway control plane dashboard: drop the `watchable_depth` panel and build the variables from `watchable_subscribe_total`, as the metric was removed in Envoy Gateway v1.10.
 - Update actions/create-github-app-token to v3.4.0 (giantswarm/dashboards#1051)
 
 ## [4.35.0] - 2026-11-17
