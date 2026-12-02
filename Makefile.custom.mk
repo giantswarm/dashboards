@@ -1,4 +1,4 @@
-.PHONY: install-tools lint-dashboards check-dashboard-schema update-all-dashboards update-all-mixin update-alloy-mixin update-flux-dashboards update-kafka-dashboards update-kubernetes-mixin update-loki-mixin update-memcached-mixin update-mimir-mixin update-tempo-mixin update-mixin-versions
+.PHONY: install-tools lint-dashboards check-dashboard-schema check-dashboard-labels update-all-dashboards update-all-mixin update-alloy-mixin update-flux-dashboards update-kafka-dashboards update-kubernetes-mixin update-loki-mixin update-memcached-mixin update-mimir-mixin update-tempo-mixin update-mixin-versions
 
 SHELL:=/bin/bash -O globstar
 
@@ -47,3 +47,7 @@ lint-dashboards: install-tools ## Run dashboard-linter for all dashboards in the
 
 check-dashboard-schema: ## Fail if any dashboard is neither v1 nor v2 (rejects the unwrapped "JSON model")
 		./scripts/check-dashboard-schema.sh
+
+check-dashboard-labels: ## Fail if a public dashboard needs the cluster_id or installation label to show data
+		python3 -m unittest discover -s scripts -p '*_test.py'
+		./scripts/check-dashboard-labels.py
