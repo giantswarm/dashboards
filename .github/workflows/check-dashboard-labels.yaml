@@ -6,7 +6,9 @@ on:
       - main
     paths:
       - 'helm/dashboards/**/*.json'
-      - 'scripts/check-dashboard-labels.sh'
+      - 'scripts/check-dashboard-labels.py'
+      - 'scripts/check_dashboard_labels_test.py'
+      - '.github/workflows/check-dashboard-labels.yaml'
 
 permissions: {}
 
@@ -28,13 +30,16 @@ jobs:
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+    - name: Test the check
+      run: python3 -m unittest discover -s scripts -p '*_test.py' -v
+
     - name: Check dashboard labels
       id: check
       run: |
         # Capture the script's exit code without aborting (so we can still build
         # the PR-comment fragment), then re-exit with it at the end to fail the job.
         set +e
-        ./scripts/check-dashboard-labels.sh | tee check-labels.log
+        ./scripts/check-dashboard-labels.py | tee check-labels.log
         status=${PIPESTATUS[0]}
         set -e
         problems="$(sed -n '/^BEGIN_DASHBOARD_PROBLEMS$/,/^END_DASHBOARD_PROBLEMS$/p' check-labels.log | sed '1d;$d')"

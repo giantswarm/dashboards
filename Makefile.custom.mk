@@ -49,4 +49,5 @@ check-dashboard-schema: ## Fail if any dashboard is neither v1 nor v2 (rejects t
 		./scripts/check-dashboard-schema.sh
 
 check-dashboard-labels: ## Fail if a public dashboard needs the cluster_id or installation label to show data
-		./scripts/check-dashboard-labels.sh
+		python3 -m unittest discover -s scripts -p '*_test.py'
+		./scripts/check-dashboard-labels.py

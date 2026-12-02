@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Fixed
 
-- Public dashboards now show data when metrics carry no `cluster_id` or `installation` label, as on the Standalone Observability Platform.
+- Show data on public dashboards when metrics carry no `cluster_id` or `installation` label, as on the Standalone Observability Platform.
 
 ### Changed
 
