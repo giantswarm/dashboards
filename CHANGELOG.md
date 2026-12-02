@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [4.36.0] - 2026-12-02
+
 ### Fixed
 
 - Show data on public dashboards when metrics carry no `cluster_id` or `installation` label, as on the Standalone Observability Platform.
@@ -1875,7 +1877,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - Add public grafana dashboards.
 
-[Unreleased]: https://github.com/giantswarm/dashboards/compare/v4.35.0...HEAD
+[Unreleased]: https://github.com/giantswarm/dashboards/compare/v4.36.0...HEAD
+[4.36.0]: https://github.com/giantswarm/dashboards/compare/v4.35.0...v4.36.0
 [4.35.0]: https://github.com/giantswarm/dashboards/compare/v4.34.0...v4.35.0
 [4.34.0]: https://github.com/giantswarm/dashboards/compare/v4.33.0...v4.34.0
 [4.33.0]: https://github.com/giantswarm/dashboards/compare/v4.32.0...v4.33.0
