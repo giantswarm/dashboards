@@ -12,14 +12,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Show ServiceMonitors without a scrape pool and scrape pools without targets in the Alloy Metrics Targets dashboard.
 - Show a summary of missing and down targets at the top of the Alloy Metrics Targets dashboard.
 
-### Changed
+### Fixed
 
-- Update actions/create-github-app-token to v3.4.0 (giantswarm/dashboards#1051)
+- Show the cluster and the number of targets up for every job in the Targets status table of the Alloy Metrics Targets dashboard.
+
+## [4.36.0] - 2026-12-02
 
 ### Fixed
 
 - Show data on public dashboards when metrics carry no `cluster_id` or `installation` label, as on the Standalone Observability Platform.
-- Show the cluster and the number of targets up for every job in the Targets status table of the Alloy Metrics Targets dashboard.
+
+### Changed
+
+- Update actions/create-github-app-token to v3.4.0 (giantswarm/dashboards#1051)
 
 ## [4.35.0] - 2026-11-17
 
@@ -1881,7 +1886,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - Add public grafana dashboards.
 
-[Unreleased]: https://github.com/giantswarm/dashboards/compare/v4.35.0...HEAD
+[Unreleased]: https://github.com/giantswarm/dashboards/compare/v4.36.0...HEAD
+[4.36.0]: https://github.com/giantswarm/dashboards/compare/v4.35.0...v4.36.0
 [4.35.0]: https://github.com/giantswarm/dashboards/compare/v4.34.0...v4.35.0
 [4.34.0]: https://github.com/giantswarm/dashboards/compare/v4.33.0...v4.34.0
 [4.33.0]: https://github.com/giantswarm/dashboards/compare/v4.32.0...v4.33.0
