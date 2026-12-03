@@ -28,7 +28,7 @@ annotations:
   observability.giantswarm.io/organization: {{ get (dig "organizationMap" dict .ctx.Values.global) .org | default .org | quote }}
   observability.giantswarm.io/folder: {{ .folder | quote }}
 labels:
-  {{- include "labels.common" .ctx | nindent 2 }}
+  {{- include "dashboards.labels.common" .ctx | nindent 2 }}
 name: {{ include "dashboards.configMapName" . }}
 namespace: {{ .ctx.Values.global.namespace }}
 {{- end -}}
