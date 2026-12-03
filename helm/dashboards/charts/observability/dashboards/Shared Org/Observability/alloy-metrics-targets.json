@@ -75,13 +75,25 @@
                 }
               ],
               "queryOptions": {},
-              "transformations": []
+              "transformations": [
+                {
+                  "group": "filterFieldsByName",
+                  "kind": "Transformation",
+                  "spec": {
+                    "options": {
+                      "include": {
+                        "pattern": "${alloy_component}"
+                      }
+                    }
+                  }
+                }
+              ]
             }
           },
-          "description": "",
+          "description": "Number of targets each scrape pool of the monitoring agent found per ServiceMonitor or PodMonitor. A value of 0 means the application is not monitored, most likely because the label selectors of the ServiceMonitor or PodMonitor match nothing.\n\nScrape job names do not always match the job names of the Targets status table: a ServiceMonitor or PodMonitor can override the job name (`jobLabel`, relabeling) or target several endpoints (kubelet, cadvisor, probes) that end up in one job.",
           "id": 1,
           "links": [],
-          "title": "",
+          "title": "Targets discovery",
           "vizConfig": {
             "group": "table",
             "kind": "VizConfig",
@@ -137,120 +149,22 @@
                   {
                     "matcher": {
                       "id": "byName",
-                      "options": "Value"
-                    },
-                    "properties": [
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "thresholds"
-                        }
-                      },
-                      {
-                        "id": "custom.cellOptions",
-                        "value": {
-                          "applyToRow": true,
-                          "mode": "basic",
-                          "type": "color-background"
-                        }
-                      },
-                      {
-                        "id": "displayName",
-                        "value": "Total targets"
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "scrape_job"
-                    },
-                    "properties": [
-                      {
-                        "id": "custom.width",
-                        "value": 1003
-                      },
-                      {
-                        "id": "displayName",
-                        "value": "Scrape Job"
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byName",
                       "options": "cluster_id"
                     },
                     "properties": [
                       {
                         "id": "displayName",
                         "value": "Cluster"
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "Alloy Component"
-                    },
-                    "properties": [
-                      {
-                        "id": "custom.width",
-                        "value": 421
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "cluster_id"
-                    },
-                    "properties": [
-                      {
-                        "id": "custom.width",
-                        "value": 500
                       },
                       {
                         "id": "custom.cellOptions",
                         "value": {
                           "type": "pill"
                         }
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "Cluster"
-                    },
-                    "properties": [
+                      },
                       {
                         "id": "custom.width",
-                        "value": 211
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "Scrape Job"
-                    },
-                    "properties": [
-                      {
-                        "id": "custom.width",
-                        "value": 744
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "Total targets"
-                    },
-                    "properties": [
-                      {
-                        "id": "custom.width",
-                        "value": 174
+                        "value": 120
                       }
                     ]
                   },
@@ -261,16 +175,46 @@
                     },
                     "properties": [
                       {
-                        "id": "custom.hideFrom.viz",
-                        "value": false
-                      },
-                      {
                         "id": "displayName",
                         "value": "Alloy component"
                       },
                       {
-                        "id": "custom.align",
-                        "value": "right"
+                        "id": "custom.width",
+                        "value": 300
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "scrape_job"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "Scrape job"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "Value"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "Targets"
+                      },
+                      {
+                        "id": "custom.cellOptions",
+                        "value": {
+                          "type": "color-text"
+                        }
+                      },
+                      {
+                        "id": "custom.width",
+                        "value": 100
                       }
                     ]
                   }
@@ -284,7 +228,7 @@
                 "sortBy": [
                   {
                     "desc": false,
-                    "displayName": "Total targets"
+                    "displayName": "Targets"
                   }
                 ]
               }
@@ -313,7 +257,7 @@
                       "spec": {
                         "editorMode": "code",
                         "exemplar": false,
-                        "expr": "count(up{cluster_id=~\"$cluster_id\", job=~\".*$job.*\"}==1)by(cluster_id, job)",
+                        "expr": "sum(up{cluster_id=~\"$cluster_id\", job=~\".*$job.*\"})by(cluster_id, job)",
                         "format": "table",
                         "instant": true,
                         "legendFormat": "__auto",
@@ -352,13 +296,10 @@
               "queryOptions": {},
               "transformations": [
                 {
-                  "group": "joinByField",
+                  "group": "merge",
                   "kind": "Transformation",
                   "spec": {
-                    "options": {
-                      "byField": "job",
-                      "mode": "outerTabular"
-                    }
+                    "options": {}
                   }
                 },
                 {
@@ -398,14 +339,12 @@
                       "excludeByName": {},
                       "includeByName": {},
                       "indexByName": {
-                        "Time 1": 3,
-                        "Time 2": 5,
-                        "Value #total": 6,
-                        "Value #up": 4,
-                        "cluster_id 1": 0,
-                        "cluster_id 2": 1,
+                        "Time": 0,
+                        "cluster_id": 1,
                         "job": 2,
-                        "up_percentage": 7
+                        "Value #up": 3,
+                        "Value #total": 4,
+                        "up_percentage": 5
                       },
                       "renameByName": {}
                     }
@@ -414,10 +353,10 @@
               ]
             }
           },
-          "description": "",
+          "description": "Number and percentage of targets up per job. Below 100%, the agent fails to scrape one or more targets. The [Alloy UI](https://grafana.com/docs/alloy/latest/troubleshoot/debug/) shows the scrape errors.",
           "id": 2,
           "links": [],
-          "title": "",
+          "title": "Targets status",
           "vizConfig": {
             "group": "table",
             "kind": "VizConfig",
@@ -462,7 +401,7 @@
                   {
                     "matcher": {
                       "id": "byName",
-                      "options": "Time 1"
+                      "options": "Time"
                     },
                     "properties": [
                       {
@@ -474,12 +413,22 @@
                   {
                     "matcher": {
                       "id": "byName",
-                      "options": "Time 2"
+                      "options": "cluster_id"
                     },
                     "properties": [
                       {
-                        "id": "custom.hideFrom.viz",
-                        "value": true
+                        "id": "displayName",
+                        "value": "Cluster"
+                      },
+                      {
+                        "id": "custom.cellOptions",
+                        "value": {
+                          "type": "pill"
+                        }
+                      },
+                      {
+                        "id": "custom.width",
+                        "value": 120
                       }
                     ]
                   },
@@ -503,7 +452,11 @@
                     "properties": [
                       {
                         "id": "displayName",
-                        "value": "Targets UP"
+                        "value": "Up"
+                      },
+                      {
+                        "id": "custom.width",
+                        "value": 80
                       }
                     ]
                   },
@@ -515,7 +468,11 @@
                     "properties": [
                       {
                         "id": "displayName",
-                        "value": "Total targets"
+                        "value": "Total"
+                      },
+                      {
+                        "id": "custom.width",
+                        "value": 80
                       }
                     ]
                   },
@@ -527,87 +484,157 @@
                     "properties": [
                       {
                         "id": "displayName",
-                        "value": "% Targets UP"
+                        "value": "% up"
                       },
                       {
                         "id": "unit",
                         "value": "percentunit"
                       },
                       {
+                        "id": "min",
+                        "value": 0
+                      },
+                      {
+                        "id": "max",
+                        "value": 1
+                      },
+                      {
                         "id": "custom.cellOptions",
                         "value": {
-                          "applyToRow": true,
+                          "type": "gauge",
                           "mode": "basic",
-                          "type": "color-background"
+                          "valueDisplayMode": "text"
                         }
                       },
                       {
-                        "id": "color"
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "Total targets"
-                    },
-                    "properties": [
-                      {
                         "id": "custom.width",
-                        "value": 137
+                        "value": 200
                       }
                     ]
-                  },
+                  }
+                ]
+              },
+              "options": {
+                "cellHeight": "sm",
+                "enablePagination": false,
+                "frameIndex": 0,
+                "showHeader": true,
+                "sortBy": [
                   {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "Targets UP"
+                    "desc": false,
+                    "displayName": "% up"
+                  }
+                ]
+              }
+            },
+            "version": "13.1.0-local"
+          }
+        }
+      },
+      "panel-5": {
+        "kind": "Panel",
+        "spec": {
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "gs-mimir"
+                      },
+                      "group": "prometheus",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "editorMode": "code",
+                        "exemplar": false,
+                        "expr": "group by (cluster_id, namespace, name, team, tenant) (\n  kube_servicemonitor_info{cluster_id=~\"$cluster_id\", name=~\".*$job.*\", team!=\"\"}\n  or\n  kube_servicemonitor_info{cluster_id=~\"$cluster_id\", name=~\".*$job.*\", tenant!=\"\"}\n)\nunless on (cluster_id, namespace, name)\ngroup by (cluster_id, namespace, name) (\n  label_replace(\n    label_replace(\n      prometheus_target_scrape_pool_targets{cluster_id=~\"$cluster_id\", component_id!=\"\", scrape_job=~\"serviceMonitor/[^/]+/[^/]+/.*\"},\n      \"namespace\", \"$1\", \"scrape_job\", \"serviceMonitor/([^/]+)/[^/]+/.*\"),\n    \"name\", \"$1\", \"scrape_job\", \"serviceMonitor/[^/]+/([^/]+)/.*\")\n)",
+                        "format": "table",
+                        "instant": true,
+                        "legendFormat": "__auto",
+                        "range": false
+                      },
+                      "version": "v0"
                     },
-                    "properties": [
-                      {
-                        "id": "custom.width",
-                        "value": 119
-                      }
-                    ]
+                    "refId": "A"
+                  }
+                }
+              ],
+              "queryOptions": {},
+              "transformations": [
+                {
+                  "group": "organize",
+                  "kind": "Transformation",
+                  "spec": {
+                    "options": {
+                      "excludeByName": {},
+                      "includeByName": {},
+                      "indexByName": {
+                        "cluster_id": 1,
+                        "namespace": 2,
+                        "name": 3,
+                        "team": 4,
+                        "tenant": 5
+                      },
+                      "renameByName": {}
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "description": "ServiceMonitors that exist and that the monitoring agent selects, but for which the agent has no scrape pool, so nothing is scraped for them.",
+          "id": 5,
+          "links": [],
+          "title": "ServiceMonitors without a scrape pool",
+          "vizConfig": {
+            "group": "table",
+            "kind": "VizConfig",
+            "spec": {
+              "fieldConfig": {
+                "defaults": {
+                  "color": {
+                    "mode": "thresholds"
                   },
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "% Targets UP"
+                  "custom": {
+                    "align": "left",
+                    "cellOptions": {
+                      "type": "auto"
                     },
-                    "properties": [
-                      {
-                        "id": "custom.width",
-                        "value": 155
-                      }
-                    ]
+                    "filterable": true,
+                    "footer": {
+                      "reducers": []
+                    },
+                    "inspect": false,
+                    "tooltip": {
+                      "placement": "auto"
+                    },
+                    "wrapHeaderText": false,
+                    "wrapText": false
                   },
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "cluster_id 1"
-                    },
-                    "properties": [
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
                       {
-                        "id": "displayName",
-                        "value": "Cluster"
+                        "color": "red",
+                        "value": 0
                       },
                       {
-                        "id": "custom.width",
-                        "value": 500
-                      },
-                      {
-                        "id": "custom.cellOptions",
-                        "value": {
-                          "type": "pill"
-                        }
+                        "color": "green",
+                        "value": 1
                       }
                     ]
                   },
+                  "noValue": "Every selected ServiceMonitor has a scrape pool"
+                },
+                "overrides": [
                   {
                     "matcher": {
                       "id": "byName",
-                      "options": "cluster_id 2"
+                      "options": "Time"
                     },
                     "properties": [
                       {
@@ -619,12 +646,82 @@
                   {
                     "matcher": {
                       "id": "byName",
-                      "options": "Cluster"
+                      "options": "Value"
                     },
                     "properties": [
                       {
+                        "id": "custom.hideFrom.viz",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "cluster_id"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "Cluster"
+                      },
+                      {
+                        "id": "custom.cellOptions",
+                        "value": {
+                          "type": "pill"
+                        }
+                      },
+                      {
                         "id": "custom.width",
-                        "value": 235
+                        "value": 120
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "namespace"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "Namespace"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "name"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "ServiceMonitor"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "team"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "Team"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "tenant"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "Tenant"
                       }
                     ]
                   }
@@ -633,12 +730,12 @@
               "options": {
                 "cellHeight": "sm",
                 "enablePagination": false,
-                "frameIndex": 1,
+                "frameIndex": 0,
                 "showHeader": true,
                 "sortBy": [
                   {
                     "desc": false,
-                    "displayName": "% Targets UP"
+                    "displayName": "Cluster"
                   }
                 ]
               }
@@ -647,74 +744,536 @@
           }
         }
       },
-      "panel-3": {
+      "panel-6": {
         "kind": "Panel",
         "spec": {
           "data": {
             "kind": "QueryGroup",
             "spec": {
-              "queries": [],
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "gs-mimir"
+                      },
+                      "group": "prometheus",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "editorMode": "code",
+                        "exemplar": false,
+                        "expr": "sum by (cluster_id, component_id, scrape_job) (\n  prometheus_target_scrape_pool_targets{cluster_id=~\"$cluster_id\", component_id!=\"\", scrape_job=~\".*$job.*\"}\n) == 0",
+                        "format": "table",
+                        "instant": true,
+                        "legendFormat": "__auto",
+                        "range": false
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "A"
+                  }
+                }
+              ],
               "queryOptions": {},
-              "transformations": []
+              "transformations": [
+                {
+                  "group": "filterFieldsByName",
+                  "kind": "Transformation",
+                  "spec": {
+                    "options": {
+                      "include": {
+                        "pattern": "${alloy_component}"
+                      }
+                    }
+                  }
+                }
+              ]
             }
           },
-          "description": "Note that `Scrape job` names from this panel and `Job` names from the `Targets status` panel do not always match 1:1. The `Scrape job` names might sometime be overriden in the ServiceMonitor or PodMonitor (e.g. `jobLabel` field, relabeling, etc...), a ServiceMonitor or PodMonitor might also target multiple endpoints which results in multiple endpoints (kubelet, cadvisor, probes), all being aggregated into a single job.",
-          "id": 3,
+          "description": "Scrape pools of the monitoring agent that found no target, so the corresponding application is not monitored.",
+          "id": 6,
           "links": [],
-          "title": "",
+          "title": "Scrape pools with 0 targets",
           "vizConfig": {
-            "group": "text",
+            "group": "table",
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
-                "overrides": []
+                "defaults": {
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "custom": {
+                    "align": "left",
+                    "cellOptions": {
+                      "type": "auto"
+                    },
+                    "filterable": true,
+                    "footer": {
+                      "reducers": []
+                    },
+                    "inspect": false,
+                    "tooltip": {
+                      "placement": "auto"
+                    },
+                    "wrapHeaderText": false,
+                    "wrapText": false
+                  },
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "red",
+                        "value": 0
+                      },
+                      {
+                        "color": "green",
+                        "value": 1
+                      }
+                    ]
+                  },
+                  "noValue": "Every scrape pool has at least one target"
+                },
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "Time"
+                    },
+                    "properties": [
+                      {
+                        "id": "custom.hideFrom.viz",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "Value"
+                    },
+                    "properties": [
+                      {
+                        "id": "custom.hideFrom.viz",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "cluster_id"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "Cluster"
+                      },
+                      {
+                        "id": "custom.cellOptions",
+                        "value": {
+                          "type": "pill"
+                        }
+                      },
+                      {
+                        "id": "custom.width",
+                        "value": 120
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "component_id"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "Alloy component"
+                      },
+                      {
+                        "id": "custom.width",
+                        "value": 300
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "scrape_job"
+                    },
+                    "properties": [
+                      {
+                        "id": "displayName",
+                        "value": "Scrape Job"
+                      }
+                    ]
+                  }
+                ]
               },
               "options": {
-                "code": {
-                  "language": "plaintext",
-                  "showLineNumbers": false,
-                  "showMiniMap": false
-                },
-                "content": "#### Targets discovery\n\nEach line in this panel shows how many targets where found per ServiceMonitor or PodMonitor. When the value is **0** it means that no targets where found and the corresponding application is therefore not being monitored. This is likely a problem with the label selectors used in the ServiceMonitor or PodMonitor which needs to be fixed.\n\n ",
-                "mode": "markdown"
+                "cellHeight": "sm",
+                "enablePagination": false,
+                "frameIndex": 0,
+                "showHeader": true,
+                "sortBy": [
+                  {
+                    "desc": false,
+                    "displayName": "Cluster"
+                  }
+                ]
               }
             },
             "version": "13.1.0-local"
           }
         }
       },
-      "panel-4": {
+      "panel-7": {
         "kind": "Panel",
         "spec": {
           "data": {
             "kind": "QueryGroup",
             "spec": {
-              "queries": [],
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "gs-mimir"
+                      },
+                      "group": "prometheus",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "editorMode": "code",
+                        "exemplar": false,
+                        "expr": "count(\ngroup by (cluster_id, namespace, name, team, tenant) (\n  kube_servicemonitor_info{cluster_id=~\"$cluster_id\", name=~\".*$job.*\", team!=\"\"}\n  or\n  kube_servicemonitor_info{cluster_id=~\"$cluster_id\", name=~\".*$job.*\", tenant!=\"\"}\n)\nunless on (cluster_id, namespace, name)\ngroup by (cluster_id, namespace, name) (\n  label_replace(\n    label_replace(\n      prometheus_target_scrape_pool_targets{cluster_id=~\"$cluster_id\", component_id!=\"\", scrape_job=~\"serviceMonitor/[^/]+/[^/]+/.*\"},\n      \"namespace\", \"$1\", \"scrape_job\", \"serviceMonitor/([^/]+)/[^/]+/.*\"),\n    \"name\", \"$1\", \"scrape_job\", \"serviceMonitor/[^/]+/([^/]+)/.*\")\n)\n) or vector(0)",
+                        "instant": true,
+                        "legendFormat": "__auto",
+                        "range": false
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "A"
+                  }
+                }
+              ],
               "queryOptions": {},
               "transformations": []
             }
           },
-          "description": "",
-          "id": 4,
+          "description": "ServiceMonitors that exist and that the monitoring agent selects, but for which the agent has no scrape pool, so nothing is scraped for them.",
+          "id": 7,
           "links": [],
-          "title": "",
+          "title": "ServiceMonitors without a scrape pool",
           "vizConfig": {
-            "group": "text",
+            "group": "stat",
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "green",
+                        "value": 0
+                      },
+                      {
+                        "color": "red",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
                 "overrides": []
               },
               "options": {
-                "code": {
-                  "language": "plaintext",
-                  "showLineNumbers": false,
-                  "showMiniMap": false
+                "colorMode": "background",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
                 },
-                "content": "#### Targets status\n\nEach line in this panel shows the number and percentage of targets being up for each job. When the percentage is below **100%** it means there is a problem while trying to monitor one or more targets. The related errors can be found in [Alloy UI](https://grafana.com/docs/alloy/latest/troubleshoot/debug/).\n",
-                "mode": "markdown"
+                "showPercentChange": false,
+                "textMode": "value",
+                "wideLayout": true
+              }
+            },
+            "version": "13.1.0-local"
+          }
+        }
+      },
+      "panel-8": {
+        "kind": "Panel",
+        "spec": {
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "gs-mimir"
+                      },
+                      "group": "prometheus",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "editorMode": "code",
+                        "exemplar": false,
+                        "expr": "count(\nsum by (cluster_id, component_id, scrape_job) (\n  prometheus_target_scrape_pool_targets{cluster_id=~\"$cluster_id\", component_id!=\"\", scrape_job=~\".*$job.*\"}\n) == 0\n) or vector(0)",
+                        "instant": true,
+                        "legendFormat": "__auto",
+                        "range": false
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "A"
+                  }
+                }
+              ],
+              "queryOptions": {},
+              "transformations": []
+            }
+          },
+          "description": "Scrape pools of the monitoring agent that found no target, so the corresponding application is not monitored.",
+          "id": 8,
+          "links": [],
+          "title": "Scrape pools with 0 targets",
+          "vizConfig": {
+            "group": "stat",
+            "kind": "VizConfig",
+            "spec": {
+              "fieldConfig": {
+                "defaults": {
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "green",
+                        "value": 0
+                      },
+                      {
+                        "color": "red",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                "overrides": []
+              },
+              "options": {
+                "colorMode": "background",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "value",
+                "wideLayout": true
+              }
+            },
+            "version": "13.1.0-local"
+          }
+        }
+      },
+      "panel-9": {
+        "kind": "Panel",
+        "spec": {
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "gs-mimir"
+                      },
+                      "group": "prometheus",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "editorMode": "code",
+                        "exemplar": false,
+                        "expr": "count(min by (cluster_id, job) (up{cluster_id=~\"$cluster_id\", job=~\".*$job.*\"}) == 0) or vector(0)",
+                        "instant": true,
+                        "legendFormat": "__auto",
+                        "range": false
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "A"
+                  }
+                }
+              ],
+              "queryOptions": {},
+              "transformations": []
+            }
+          },
+          "description": "Jobs with at least one target down.",
+          "id": 9,
+          "links": [],
+          "title": "Jobs with targets down",
+          "vizConfig": {
+            "group": "stat",
+            "kind": "VizConfig",
+            "spec": {
+              "fieldConfig": {
+                "defaults": {
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "green",
+                        "value": 0
+                      },
+                      {
+                        "color": "red",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                "overrides": []
+              },
+              "options": {
+                "colorMode": "background",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "value",
+                "wideLayout": true
+              }
+            },
+            "version": "13.1.0-local"
+          }
+        }
+      },
+      "panel-10": {
+        "kind": "Panel",
+        "spec": {
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "gs-mimir"
+                      },
+                      "group": "prometheus",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "editorMode": "code",
+                        "exemplar": false,
+                        "expr": "avg(up{cluster_id=~\"$cluster_id\", job=~\".*$job.*\"})",
+                        "instant": true,
+                        "legendFormat": "__auto",
+                        "range": false
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "A"
+                  }
+                }
+              ],
+              "queryOptions": {},
+              "transformations": []
+            }
+          },
+          "description": "Percentage of all targets up.",
+          "id": 10,
+          "links": [],
+          "title": "Targets up",
+          "vizConfig": {
+            "group": "stat",
+            "kind": "VizConfig",
+            "spec": {
+              "fieldConfig": {
+                "defaults": {
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "red",
+                        "value": 0
+                      },
+                      {
+                        "color": "#EAB839",
+                        "value": 0.95
+                      },
+                      {
+                        "color": "green",
+                        "value": 1
+                      }
+                    ]
+                  },
+                  "unit": "percentunit",
+                  "decimals": 1
+                },
+                "overrides": []
+              },
+              "options": {
+                "colorMode": "background",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "value",
+                "wideLayout": true
               }
             },
             "version": "13.1.0-local"
@@ -723,59 +1282,153 @@
       }
     },
     "layout": {
-      "kind": "GridLayout",
+      "kind": "RowsLayout",
       "spec": {
-        "items": [
+        "rows": [
           {
-            "kind": "GridLayoutItem",
+            "kind": "RowsLayoutRow",
             "spec": {
-              "element": {
-                "kind": "ElementReference",
-                "name": "panel-3"
-              },
-              "height": 3,
-              "width": 12,
-              "x": 0,
-              "y": 0
+              "title": "Summary",
+              "collapse": false,
+              "layout": {
+                "kind": "GridLayout",
+                "spec": {
+                  "items": [
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-7"
+                        },
+                        "height": 4,
+                        "width": 6,
+                        "x": 0,
+                        "y": 0
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-8"
+                        },
+                        "height": 4,
+                        "width": 6,
+                        "x": 6,
+                        "y": 0
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-9"
+                        },
+                        "height": 4,
+                        "width": 6,
+                        "x": 12,
+                        "y": 0
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-10"
+                        },
+                        "height": 4,
+                        "width": 6,
+                        "x": 18,
+                        "y": 0
+                      }
+                    }
+                  ]
+                }
+              }
             }
           },
           {
-            "kind": "GridLayoutItem",
+            "kind": "RowsLayoutRow",
             "spec": {
-              "element": {
-                "kind": "ElementReference",
-                "name": "panel-4"
-              },
-              "height": 3,
-              "width": 12,
-              "x": 12,
-              "y": 0
+              "title": "Missing targets",
+              "collapse": false,
+              "layout": {
+                "kind": "GridLayout",
+                "spec": {
+                  "items": [
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-5"
+                        },
+                        "height": 9,
+                        "width": 12,
+                        "x": 0,
+                        "y": 0
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-6"
+                        },
+                        "height": 9,
+                        "width": 12,
+                        "x": 12,
+                        "y": 0
+                      }
+                    }
+                  ]
+                }
+              }
             }
           },
           {
-            "kind": "GridLayoutItem",
+            "kind": "RowsLayoutRow",
             "spec": {
-              "element": {
-                "kind": "ElementReference",
-                "name": "panel-1"
-              },
-              "height": 29,
-              "width": 12,
-              "x": 0,
-              "y": 3
-            }
-          },
-          {
-            "kind": "GridLayoutItem",
-            "spec": {
-              "element": {
-                "kind": "ElementReference",
-                "name": "panel-2"
-              },
-              "height": 29,
-              "width": 12,
-              "x": 12,
-              "y": 3
+              "title": "All targets",
+              "collapse": false,
+              "layout": {
+                "kind": "GridLayout",
+                "spec": {
+                  "items": [
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-1"
+                        },
+                        "height": 26,
+                        "width": 12,
+                        "x": 0,
+                        "y": 0
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-2"
+                        },
+                        "height": 26,
+                        "width": 12,
+                        "x": 12,
+                        "y": 0
+                      }
+                    }
+                  ]
+                }
+              }
             }
           }
         ]
@@ -858,6 +1511,19 @@
           "label": "Job",
           "name": "job",
           "query": "",
+          "skipUrlSync": false
+        }
+      },
+      {
+        "kind": "SwitchVariable",
+        "spec": {
+          "name": "alloy_component",
+          "label": "Show Alloy component",
+          "description": "Show the Alloy component column",
+          "current": "^(?!component_id$).*",
+          "enabledValue": ".*",
+          "disabledValue": "^(?!component_id$).*",
+          "hide": "dontHide",
           "skipUrlSync": false
         }
       }
