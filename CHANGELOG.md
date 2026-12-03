@@ -15,6 +15,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - Update actions/create-github-app-token to v3.4.0 (giantswarm/dashboards#1051)
 
+### Fixed
+
+- Show data on public dashboards when metrics carry no `cluster_id` or `installation` label, as on the Standalone Observability Platform.
+
 ## [4.35.0] - 2026-11-17
 
 ### Added
