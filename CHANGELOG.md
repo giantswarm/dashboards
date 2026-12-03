@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Added
 
 - Show ServiceMonitors without a scrape pool and scrape pools without targets in the Alloy Metrics Targets dashboard.
+- Show a summary of missing and down targets at the top of the Alloy Metrics Targets dashboard.
 
 ### Changed
 
@@ -18,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Fixed
 
 - Show data on public dashboards when metrics carry no `cluster_id` or `installation` label, as on the Standalone Observability Platform.
+- Show the cluster and the number of targets up for every job in the Targets status table of the Alloy Metrics Targets dashboard.
 
 ## [4.35.0] - 2026-11-17
 
