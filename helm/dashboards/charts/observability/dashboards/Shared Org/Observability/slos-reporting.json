@@ -111,7 +111,7 @@
         "type": "prometheus",
         "uid": "$datasource"
       },
-      "description": "Average SLA over last 30d",
+      "description": "Availability over the 30 days before each point, from the SLO's 30-day error ratio. Independent of the selected time range.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -124,6 +124,7 @@
             "axisGridShow": true,
             "axisLabel": "",
             "axisPlacement": "right",
+            "axisSoftMin": 0.999,
             "barAlignment": 0,
             "drawStyle": "line",
             "fillOpacity": 3,
@@ -150,10 +151,9 @@
               "mode": "off"
             }
           },
-          "decimals": 2,
+          "decimals": 4,
           "mappings": [],
           "max": 1.0001,
-          "min": 0.999,
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -232,9 +232,9 @@
             "uid": "$datasource"
           },
           "editorMode": "code",
-          "expr": "1-avg_over_time(avg(slo:sli_error:ratio_rate1h{sloth_id=\"apiserver-availability\", cluster_id=\"$cluster\"})[30d:1h])",
+          "expr": "1 - avg(slo:sli_error:ratio_rate30d{sloth_id=\"apiserver-availability\", cluster_id=\"$cluster\"})",
           "hide": false,
-          "legendFormat": "Public Ingress",
+          "legendFormat": "Kubernetes API Server",
           "range": true,
           "refId": "A"
         },
@@ -259,12 +259,13 @@
         "type": "prometheus",
         "uid": "$datasource"
       },
+      "description": "Availability over the selected time range. Pick \"Previous month\" for a calendar month.",
       "fieldConfig": {
         "defaults": {
           "color": {
             "mode": "thresholds"
           },
-          "decimals": 2,
+          "decimals": 4,
           "mappings": [],
           "max": 1,
           "min": 0,
@@ -320,9 +321,10 @@
             "uid": "$datasource"
           },
           "editorMode": "code",
-          "expr": "1-avg_over_time(avg(slo:sli_error:ratio_rate1h{sloth_id=\"apiserver-availability\", cluster_id=\"$cluster\"})[30d:1h])",
+          "expr": "1 - avg(avg_over_time(slo:sli_error:ratio_rate5m{sloth_id=\"apiserver-availability\", cluster_id=\"$cluster\"}[$__range]))",
+          "instant": true,
           "legendFormat": "Internal API Tests",
-          "range": true,
+          "range": false,
           "refId": "A"
         }
       ],
@@ -412,7 +414,7 @@
         "type": "prometheus",
         "uid": "$datasource"
       },
-      "description": "Average SLA over last 30d",
+      "description": "Availability over the 30 days before each point, from the SLO's 30-day error ratio. Independent of the selected time range.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -425,6 +427,7 @@
             "axisGridShow": true,
             "axisLabel": "",
             "axisPlacement": "right",
+            "axisSoftMin": 0.5,
             "barAlignment": 0,
             "drawStyle": "line",
             "fillOpacity": 3,
@@ -451,10 +454,9 @@
               "mode": "off"
             }
           },
-          "decimals": 2,
+          "decimals": 4,
           "mappings": [],
           "max": 1.0001,
-          "min": 0.5,
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -533,7 +535,7 @@
             "uid": "$datasource"
           },
           "editorMode": "code",
-          "expr": "1-avg_over_time(avg(slo:sli_error:ratio_rate1h{sloth_id=\"ingress-availability\", cluster_id=\"$cluster\"}) by (ingress_class)[30d:1h])",
+          "expr": "1 - avg by (ingress_class) (slo:sli_error:ratio_rate30d{sloth_id=\"ingress-availability\", cluster_id=\"$cluster\"})",
           "hide": false,
           "legendFormat": "{{ ingress_class }}",
           "range": true,
@@ -560,12 +562,13 @@
         "type": "prometheus",
         "uid": "$datasource"
       },
+      "description": "Availability over the selected time range. Pick \"Previous month\" for a calendar month.",
       "fieldConfig": {
         "defaults": {
           "color": {
             "mode": "thresholds"
           },
-          "decimals": 2,
+          "decimals": 4,
           "mappings": [],
           "max": 1,
           "min": 0,
@@ -622,10 +625,10 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "1-avg_over_time(avg(slo:sli_error:ratio_rate1h{sloth_id=\"ingress-availability\", cluster_id=\"$cluster\"}) by (ingress_class) [30d:1h])",
-          "instant": false,
+          "expr": "1 - avg by (ingress_class) (avg_over_time(slo:sli_error:ratio_rate5m{sloth_id=\"ingress-availability\", cluster_id=\"$cluster\"}[$__range]))",
+          "instant": true,
           "legendFormat": "{{ ingress_class }}",
-          "range": true,
+          "range": false,
           "refId": "A"
         }
       ],
@@ -714,7 +717,7 @@
         "type": "prometheus",
         "uid": "$datasource"
       },
-      "description": "Average SLA over last 30d",
+      "description": "Availability over the 30 days before each point, from the SLO's 30-day error ratio. Independent of the selected time range.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -727,6 +730,7 @@
             "axisGridShow": true,
             "axisLabel": "",
             "axisPlacement": "right",
+            "axisSoftMin": 0.999,
             "barAlignment": 0,
             "drawStyle": "line",
             "fillOpacity": 3,
@@ -753,10 +757,9 @@
               "mode": "off"
             }
           },
-          "decimals": 2,
+          "decimals": 4,
           "mappings": [],
           "max": 1.0001,
-          "min": 0.999,
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -835,7 +838,7 @@
             "uid": "$datasource"
           },
           "editorMode": "code",
-          "expr": "1-avg_over_time(avg(slo:sli_error:ratio_rate1h{sloth_id=\"dns-availability\", cluster_id=\"$cluster\"})[30d:1h])",
+          "expr": "1 - avg(slo:sli_error:ratio_rate30d{sloth_id=\"dns-availability\", cluster_id=\"$cluster\"})",
           "legendFormat": "DNS Resolution",
           "range": true,
           "refId": "A"
@@ -861,12 +864,13 @@
         "type": "prometheus",
         "uid": "$datasource"
       },
+      "description": "Availability over the selected time range. Pick \"Previous month\" for a calendar month.",
       "fieldConfig": {
         "defaults": {
           "color": {
             "mode": "thresholds"
           },
-          "decimals": 2,
+          "decimals": 4,
           "mappings": [],
           "max": 1,
           "min": 0,
@@ -922,9 +926,10 @@
             "uid": "$datasource"
           },
           "editorMode": "code",
-          "expr": "1-avg_over_time(avg(slo:sli_error:ratio_rate1h{sloth_id=\"dns-availability\", cluster_id=\"$cluster\"})[30d:1h])",
+          "expr": "1 - avg(avg_over_time(slo:sli_error:ratio_rate5m{sloth_id=\"dns-availability\", cluster_id=\"$cluster\"}[$__range]))",
+          "instant": true,
           "legendFormat": "DNS Resolution",
-          "range": true,
+          "range": false,
           "refId": "A"
         }
       ],
