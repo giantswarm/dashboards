@@ -60,4 +60,21 @@
       },
     },
   },
+} + {
+  local dashboards = super.grafanaDashboards,
+
+  // The cluster variable's "All" defaults to `.+`, which drops series without a
+  // cluster_id label. `.*` keeps them, so these dashboards also work on data
+  // that doesn't carry Giant Swarm's cluster_id label.
+  grafanaDashboards:: {
+    [name]: dashboards[name] {
+      templating+: {
+        list: [
+          if t.name == 'cluster' then t { allValue: '.*' } else t
+          for t in super.list
+        ],
+      },
+    }
+    for name in std.objectFields(dashboards)
+  },
 }

@@ -10,10 +10,10 @@
     "url": "/d/teleport-exporter/teleport-exporter",
     "expires": "0001-01-01T00:00:00Z",
     "created": "2025-12-17T13:43:49Z",
-    "updated": "2026-05-12T23:05:24Z",
+    "updated": "2026-11-25T22:03:39Z",
     "updatedBy": "zach@giantswarm.io",
-    "createdBy": "spyros@giantswarm.io",
-    "version": 86,
+    "createdBy": "Anonymous",
+    "version": 90,
     "hasAcl": false,
     "isFolder": false,
     "apiVersion": "v0alpha1",
@@ -53,7 +53,7 @@
             "uid": "${datasource}"
           },
           "enable": true,
-          "expr": "changes(teleport_exporter_up[5m]) > 0",
+          "expr": "changes(max without (instance, pod) (teleport_exporter_up{cluster_id=\"$cluster_id\"})[5m:]) > 0",
           "hide": false,
           "iconColor": "red",
           "name": "Connection State Changes",
@@ -136,7 +136,8 @@
                 }
               ]
             }
-          }
+          },
+          "overrides": []
         },
         "gridPos": {
           "h": 4,
@@ -162,7 +163,7 @@
           "textMode": "auto",
           "wideLayout": true
         },
-        "pluginVersion": "13.1.0-25668120414",
+        "pluginVersion": "13.4.0-43360213011",
         "targets": [
           {
             "datasource": {
@@ -170,7 +171,7 @@
               "uid": "${datasource}"
             },
             "editorMode": "code",
-            "expr": "teleport_exporter_up",
+            "expr": "max without (instance, pod) (teleport_exporter_up{cluster_id=\"$cluster_id\"})",
             "legendFormat": "__auto",
             "range": true,
             "refId": "A"
@@ -208,7 +209,8 @@
               ]
             },
             "unit": "s"
-          }
+          },
+          "overrides": []
         },
         "gridPos": {
           "h": 4,
@@ -234,7 +236,7 @@
           "textMode": "auto",
           "wideLayout": true
         },
-        "pluginVersion": "13.1.0-25668120414",
+        "pluginVersion": "13.4.0-43360213011",
         "targets": [
           {
             "datasource": {
@@ -242,7 +244,7 @@
               "uid": "${datasource}"
             },
             "editorMode": "code",
-            "expr": "teleport_exporter_collect_duration_seconds{cluster_name=~\"$cluster\"}",
+            "expr": "max without (instance, pod) (teleport_exporter_collect_duration_seconds{cluster_id=\"$cluster_id\"})",
             "legendFormat": "__auto",
             "range": true,
             "refId": "A"
@@ -280,7 +282,8 @@
               ]
             },
             "unit": "s"
-          }
+          },
+          "overrides": []
         },
         "gridPos": {
           "h": 4,
@@ -306,7 +309,7 @@
           "textMode": "auto",
           "wideLayout": true
         },
-        "pluginVersion": "13.1.0-25668120414",
+        "pluginVersion": "13.4.0-43360213011",
         "targets": [
           {
             "datasource": {
@@ -314,7 +317,7 @@
               "uid": "${datasource}"
             },
             "editorMode": "code",
-            "expr": "time() - teleport_exporter_last_successful_collect_timestamp_seconds{cluster_name=~\"$cluster\"}",
+            "expr": "time() - max without (instance, pod) (teleport_exporter_last_successful_collect_timestamp_seconds{cluster_id=\"$cluster_id\"})",
             "legendFormat": "__auto",
             "range": true,
             "refId": "A"
@@ -399,7 +402,8 @@
               ]
             },
             "unit": "short"
-          }
+          },
+          "overrides": []
         },
         "gridPos": {
           "h": 4,
@@ -425,7 +429,7 @@
             "sort": "none"
           }
         },
-        "pluginVersion": "13.1.0-25668120414",
+        "pluginVersion": "13.4.0-43360213011",
         "targets": [
           {
             "datasource": {
@@ -433,7 +437,7 @@
               "uid": "${datasource}"
             },
             "editorMode": "code",
-            "expr": "teleport_exporter_up",
+            "expr": "max without (instance, pod) (teleport_exporter_up{cluster_id=\"$cluster_id\"})",
             "legendFormat": "Connection Status",
             "range": true,
             "refId": "A"
@@ -542,9 +546,11 @@
         "options": {
           "cellHeight": "sm",
           "enablePagination": false,
-          "showHeader": true
+          "showHeader": true,
+          "showRowNumbers": false,
+          "zebraStriping": false
         },
-        "pluginVersion": "13.1.0-25668120414",
+        "pluginVersion": "13.4.0-43360213011",
         "targets": [
           {
             "datasource": {
@@ -552,7 +558,7 @@
               "uid": "${datasource}"
             },
             "editorMode": "code",
-            "expr": "teleport_exporter_kubernetes_cluster_info{}\nunless on(kube_cluster_name)\n(last_over_time(teleport_exporter_kubernetes_cluster_info{}[1m] offset $lookback_period))",
+            "expr": "max without (instance, pod) (teleport_exporter_kubernetes_cluster_info{cluster_id=\"$cluster_id\"})\nunless on (cluster_id, kube_cluster_name)\nlast_over_time(teleport_exporter_kubernetes_cluster_info{cluster_id=\"$cluster_id\"}[5m] offset $lookback_period)",
             "format": "table",
             "instant": true,
             "legendFormat": "__auto",
@@ -677,9 +683,11 @@
         "options": {
           "cellHeight": "sm",
           "enablePagination": false,
-          "showHeader": true
+          "showHeader": true,
+          "showRowNumbers": false,
+          "zebraStriping": false
         },
-        "pluginVersion": "13.1.0-25668120414",
+        "pluginVersion": "13.4.0-43360213011",
         "targets": [
           {
             "datasource": {
@@ -687,7 +695,7 @@
               "uid": "${datasource}"
             },
             "editorMode": "code",
-            "expr": "(last_over_time(teleport_exporter_kubernetes_cluster_info{}[$lookback_period] offset 1m))\n    unless on(kube_cluster_name)\n    teleport_exporter_kubernetes_cluster_info{}",
+            "expr": "max without (instance, pod) (last_over_time(teleport_exporter_kubernetes_cluster_info{cluster_id=\"$cluster_id\"}[$lookback_period] offset 1m))\nunless on (cluster_id, kube_cluster_name)\nteleport_exporter_kubernetes_cluster_info{cluster_id=\"$cluster_id\"}",
             "format": "table",
             "instant": true,
             "legendFormat": "__auto",
@@ -758,7 +766,8 @@
               ]
             },
             "unit": "none"
-          }
+          },
+          "overrides": []
         },
         "gridPos": {
           "h": 5,
@@ -784,7 +793,7 @@
           "textMode": "auto",
           "wideLayout": true
         },
-        "pluginVersion": "13.1.0-25668120414",
+        "pluginVersion": "13.4.0-43360213011",
         "targets": [
           {
             "datasource": {
@@ -792,7 +801,7 @@
               "uid": "${datasource}"
             },
             "editorMode": "code",
-            "expr": "sum(teleport_exporter_nodes_total{cluster_name=~\"$cluster\"}) or vector(0)",
+            "expr": "sum (max without (instance, pod) (teleport_exporter_nodes_total{cluster_id=\"$cluster_id\"})) or vector(0)",
             "legendFormat": "__auto",
             "range": true,
             "refId": "A"
@@ -823,7 +832,8 @@
               ]
             },
             "unit": "none"
-          }
+          },
+          "overrides": []
         },
         "gridPos": {
           "h": 5,
@@ -849,7 +859,7 @@
           "textMode": "auto",
           "wideLayout": true
         },
-        "pluginVersion": "13.1.0-25668120414",
+        "pluginVersion": "13.4.0-43360213011",
         "targets": [
           {
             "datasource": {
@@ -857,7 +867,7 @@
               "uid": "${datasource}"
             },
             "editorMode": "code",
-            "expr": "sum(teleport_exporter_kubernetes_clusters_total{cluster_name=~\"$cluster\"}) or vector(0)",
+            "expr": "sum (max without (instance, pod) (teleport_exporter_kubernetes_clusters_total{cluster_id=\"$cluster_id\"})) or vector(0)",
             "legendFormat": "__auto",
             "range": true,
             "refId": "A"
@@ -887,7 +897,8 @@
               ]
             },
             "unit": "none"
-          }
+          },
+          "overrides": []
         },
         "gridPos": {
           "h": 5,
@@ -913,7 +924,7 @@
           "textMode": "auto",
           "wideLayout": true
         },
-        "pluginVersion": "13.1.0-25668120414",
+        "pluginVersion": "13.4.0-43360213011",
         "targets": [
           {
             "datasource": {
@@ -921,7 +932,7 @@
               "uid": "${datasource}"
             },
             "editorMode": "code",
-            "expr": "sum(teleport_exporter_kubernetes_management_clusters_total{cluster_name=~\"$cluster\"}) or vector(0)",
+            "expr": "sum (max without (instance, pod) (teleport_exporter_kubernetes_management_clusters_total{cluster_id=\"$cluster_id\"})) or vector(0)",
             "instant": true,
             "legendFormat": "__auto",
             "range": false,
@@ -952,7 +963,8 @@
               ]
             },
             "unit": "none"
-          }
+          },
+          "overrides": []
         },
         "gridPos": {
           "h": 5,
@@ -978,7 +990,7 @@
           "textMode": "auto",
           "wideLayout": true
         },
-        "pluginVersion": "13.1.0-25668120414",
+        "pluginVersion": "13.4.0-43360213011",
         "targets": [
           {
             "datasource": {
@@ -986,7 +998,7 @@
               "uid": "${datasource}"
             },
             "editorMode": "code",
-            "expr": "sum(teleport_exporter_kubernetes_workload_clusters_total{cluster_name=~\"$cluster\"}) or vector(0)",
+            "expr": "sum (max without (instance, pod) (teleport_exporter_kubernetes_workload_clusters_total{cluster_id=\"$cluster_id\"})) or vector(0)",
             "instant": true,
             "legendFormat": "__auto",
             "range": false,
@@ -1017,7 +1029,8 @@
               ]
             },
             "unit": "none"
-          }
+          },
+          "overrides": []
         },
         "gridPos": {
           "h": 5,
@@ -1043,7 +1056,7 @@
           "textMode": "auto",
           "wideLayout": true
         },
-        "pluginVersion": "13.1.0-25668120414",
+        "pluginVersion": "13.4.0-43360213011",
         "targets": [
           {
             "datasource": {
@@ -1051,7 +1064,7 @@
               "uid": "${datasource}"
             },
             "editorMode": "code",
-            "expr": "sum(teleport_exporter_databases_total{cluster_name=~\"$cluster\"}) or vector(0)",
+            "expr": "sum (max without (instance, pod) (teleport_exporter_databases_total{cluster_id=\"$cluster_id\"})) or vector(0)",
             "legendFormat": "__auto",
             "range": true,
             "refId": "A"
@@ -1081,7 +1094,8 @@
               ]
             },
             "unit": "none"
-          }
+          },
+          "overrides": []
         },
         "gridPos": {
           "h": 5,
@@ -1107,7 +1121,7 @@
           "textMode": "auto",
           "wideLayout": true
         },
-        "pluginVersion": "13.1.0-25668120414",
+        "pluginVersion": "13.4.0-43360213011",
         "targets": [
           {
             "datasource": {
@@ -1115,7 +1129,7 @@
               "uid": "${datasource}"
             },
             "editorMode": "code",
-            "expr": "sum(teleport_exporter_apps_total{cluster_name=~\"$cluster\"}) or vector(0)",
+            "expr": "sum (max without (instance, pod) (teleport_exporter_apps_total{cluster_id=\"$cluster_id\"})) or vector(0)",
             "legendFormat": "__auto",
             "range": true,
             "refId": "A"
@@ -1283,7 +1297,7 @@
             "sort": "desc"
           }
         },
-        "pluginVersion": "13.1.0-25668120414",
+        "pluginVersion": "13.4.0-43360213011",
         "targets": [
           {
             "datasource": {
@@ -1291,7 +1305,7 @@
               "uid": "${datasource}"
             },
             "editorMode": "code",
-            "expr": "sum(teleport_exporter_nodes_total{cluster_name=~\"$cluster\"})",
+            "expr": "sum (max without (instance, pod) (teleport_exporter_nodes_total{cluster_id=\"$cluster_id\"}))",
             "legendFormat": "SSH Nodes",
             "range": true,
             "refId": "A"
@@ -1302,7 +1316,7 @@
               "uid": "${datasource}"
             },
             "editorMode": "code",
-            "expr": "sum(teleport_exporter_kubernetes_clusters_total{cluster_name=~\"$cluster\"})",
+            "expr": "sum (max without (instance, pod) (teleport_exporter_kubernetes_clusters_total{cluster_id=\"$cluster_id\"}))",
             "legendFormat": "K8s Clusters",
             "range": true,
             "refId": "B"
@@ -1313,7 +1327,7 @@
               "uid": "${datasource}"
             },
             "editorMode": "code",
-            "expr": "sum(teleport_exporter_databases_total{cluster_name=~\"$cluster\"})",
+            "expr": "sum (max without (instance, pod) (teleport_exporter_databases_total{cluster_id=\"$cluster_id\"}))",
             "legendFormat": "Databases",
             "range": true,
             "refId": "C"
@@ -1324,7 +1338,7 @@
               "uid": "${datasource}"
             },
             "editorMode": "code",
-            "expr": "sum(teleport_exporter_apps_total{cluster_name=~\"$cluster\"})",
+            "expr": "sum (max without (instance, pod) (teleport_exporter_apps_total{cluster_id=\"$cluster_id\"}))",
             "legendFormat": "Applications",
             "range": true,
             "refId": "D"
@@ -1450,7 +1464,7 @@
             "sort": "desc"
           }
         },
-        "pluginVersion": "13.1.0-25668120414",
+        "pluginVersion": "13.4.0-43360213011",
         "targets": [
           {
             "datasource": {
@@ -1458,7 +1472,7 @@
               "uid": "${datasource}"
             },
             "editorMode": "code",
-            "expr": "sum(teleport_exporter_kubernetes_management_clusters_total{cluster_name=~\"$cluster\"})",
+            "expr": "sum (max without (instance, pod) (teleport_exporter_kubernetes_management_clusters_total{cluster_id=\"$cluster_id\"}))",
             "legendFormat": "Management",
             "range": true,
             "refId": "A"
@@ -1469,7 +1483,7 @@
               "uid": "${datasource}"
             },
             "editorMode": "code",
-            "expr": "sum(teleport_exporter_kubernetes_workload_clusters_total{cluster_name=~\"$cluster\"})",
+            "expr": "sum (max without (instance, pod) (teleport_exporter_kubernetes_workload_clusters_total{cluster_id=\"$cluster_id\"}))",
             "legendFormat": "Workload",
             "range": true,
             "refId": "B"
@@ -1580,7 +1594,7 @@
             "sort": "none"
           }
         },
-        "pluginVersion": "13.1.0-25668120414",
+        "pluginVersion": "13.4.0-43360213011",
         "targets": [
           {
             "datasource": {
@@ -1588,7 +1602,7 @@
               "uid": "${datasource}"
             },
             "editorMode": "code",
-            "expr": "sum(teleport_exporter_kubernetes_management_clusters_total{cluster_name=~\"$cluster\"}) or vector(0)",
+            "expr": "sum (max without (instance, pod) (teleport_exporter_kubernetes_management_clusters_total{cluster_id=\"$cluster_id\"})) or vector(0)",
             "instant": true,
             "legendFormat": "Management",
             "range": false,
@@ -1600,7 +1614,7 @@
               "uid": "${datasource}"
             },
             "editorMode": "code",
-            "expr": "sum(teleport_exporter_kubernetes_workload_clusters_total{cluster_name=~\"$cluster\"}) or vector(0)",
+            "expr": "sum (max without (instance, pod) (teleport_exporter_kubernetes_workload_clusters_total{cluster_id=\"$cluster_id\"})) or vector(0)",
             "instant": true,
             "legendFormat": "Workload",
             "range": false,
@@ -1700,7 +1714,7 @@
             "sort": "none"
           }
         },
-        "pluginVersion": "13.1.0-25668120414",
+        "pluginVersion": "13.4.0-43360213011",
         "targets": [
           {
             "datasource": {
@@ -1708,7 +1722,7 @@
               "uid": "${datasource}"
             },
             "editorMode": "code",
-            "expr": "sum(teleport_exporter_nodes_identified_total{cluster_name=~\"$cluster\"}) or vector(0)",
+            "expr": "sum (max without (instance, pod) (teleport_exporter_nodes_identified_total{cluster_id=\"$cluster_id\"})) or vector(0)",
             "instant": true,
             "legendFormat": "Identified",
             "range": false,
@@ -1720,7 +1734,7 @@
               "uid": "${datasource}"
             },
             "editorMode": "code",
-            "expr": "sum(teleport_exporter_nodes_unidentified_total{cluster_name=~\"$cluster\"}) or vector(0)",
+            "expr": "sum (max without (instance, pod) (teleport_exporter_nodes_unidentified_total{cluster_id=\"$cluster_id\"})) or vector(0)",
             "instant": true,
             "legendFormat": "Unknown",
             "range": false,
@@ -1749,7 +1763,8 @@
                 "viz": false
               }
             }
-          }
+          },
+          "overrides": []
         },
         "gridPos": {
           "h": 8,
@@ -1787,7 +1802,7 @@
             "sort": "none"
           }
         },
-        "pluginVersion": "13.1.0-25668120414",
+        "pluginVersion": "13.4.0-43360213011",
         "targets": [
           {
             "datasource": {
@@ -1795,7 +1810,7 @@
               "uid": "${datasource}"
             },
             "editorMode": "code",
-            "expr": "sum by (protocol) (teleport_exporter_databases_by_protocol_total{cluster_name=~\"$cluster\"})",
+            "expr": "sum by (protocol) (max without (instance, pod) (teleport_exporter_databases_by_protocol_total{cluster_id=\"$cluster_id\"}))",
             "instant": true,
             "legendFormat": "{{protocol}}",
             "range": false,
@@ -1824,7 +1839,8 @@
                 "viz": false
               }
             }
-          }
+          },
+          "overrides": []
         },
         "gridPos": {
           "h": 8,
@@ -1862,7 +1878,7 @@
             "sort": "none"
           }
         },
-        "pluginVersion": "13.1.0-25668120414",
+        "pluginVersion": "13.4.0-43360213011",
         "targets": [
           {
             "datasource": {
@@ -1870,7 +1886,7 @@
               "uid": "${datasource}"
             },
             "editorMode": "code",
-            "expr": "sum by (type) (teleport_exporter_databases_by_type_total{cluster_name=~\"$cluster\"})",
+            "expr": "sum by (type) (max without (instance, pod) (teleport_exporter_databases_by_type_total{cluster_id=\"$cluster_id\"}))",
             "instant": true,
             "legendFormat": "{{type}}",
             "range": false,
@@ -1971,7 +1987,7 @@
                   "uid": "${datasource}"
                 },
                 "editorMode": "code",
-                "expr": "topk(20, teleport_exporter_nodes_by_kubernetes_cluster{cluster_name=~\"$cluster\"})",
+                "expr": "topk(20, max without (instance, pod) (teleport_exporter_nodes_by_kubernetes_cluster{cluster_id=\"$cluster_id\"}))",
                 "instant": true,
                 "legendFormat": "{{kube_cluster}}",
                 "range": false,
@@ -2073,7 +2089,7 @@
                   "uid": "${datasource}"
                 },
                 "editorMode": "code",
-                "expr": "teleport_exporter_kubernetes_cluster_info{cluster_name=~\"$cluster\"}",
+                "expr": "max without (instance, pod) (teleport_exporter_kubernetes_cluster_info{cluster_id=\"$cluster_id\"})",
                 "format": "table",
                 "instant": true,
                 "legendFormat": "__auto",
@@ -2136,30 +2152,29 @@
           "type": "datasource"
         },
         {
-          "allValue": ".*",
-          "allowCustomValue": true,
+          "allowCustomValue": false,
           "current": {
-            "text": "All",
-            "value": "$__all"
+            "text": "prod",
+            "value": "prod"
           },
           "datasource": {
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "definition": "label_values(teleport_exporter_up, cluster_name)",
+          "definition": "label_values(teleport_exporter_up{cluster_type=\"teleport\"}, cluster_id)",
+          "description": "Teleport instance (cluster_id external label) every panel shows",
           "hide": 0,
-          "includeAll": true,
-          "label": "Cluster",
+          "includeAll": false,
+          "label": "Teleport",
           "multi": false,
-          "name": "cluster",
+          "name": "cluster_id",
           "options": [],
           "query": {
-            "query": "label_values(teleport_exporter_up, cluster_name)",
+            "query": "label_values(teleport_exporter_up{cluster_type=\"teleport\"}, cluster_id)",
             "refId": "StandardVariableQuery"
           },
           "refresh": 2,
           "regex": "",
-          "regexApplyTo": "value",
           "skipUrlSync": false,
           "sort": 1,
           "type": "query"
@@ -2205,6 +2220,7 @@
     "timezone": "utc",
     "title": "Teleport Exporter",
     "uid": "teleport-exporter",
-    "version": 86
+    "version": 90,
+    "weekStart": ""
   }
 }
