@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [4.36.1] - 2026-12-09
+
 ### Added
 
 - Show ServiceMonitors without a scrape pool and scrape pools without targets in the Alloy Metrics Targets dashboard.
@@ -1887,7 +1889,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - Add public grafana dashboards.
 
-[Unreleased]: https://github.com/giantswarm/dashboards/compare/v4.36.0...HEAD
+[Unreleased]: https://github.com/giantswarm/dashboards/compare/v4.36.1...HEAD
+[4.36.1]: https://github.com/giantswarm/dashboards/compare/v4.36.0...v4.36.1
 [4.36.0]: https://github.com/giantswarm/dashboards/compare/v4.35.0...v4.36.0
 [4.35.0]: https://github.com/giantswarm/dashboards/compare/v4.34.0...v4.35.0
 [4.34.0]: https://github.com/giantswarm/dashboards/compare/v4.33.0...v4.34.0
