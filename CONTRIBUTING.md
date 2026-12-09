@@ -29,7 +29,7 @@ This produces a complete file: with **V2 Resource** the full v2 resource (the `a
 
 The observability operator provisions the dashboards from this repository as managed dashboards, so Grafana blocks **Save** on them. To keep unsaved edits, click **Save** anyway: the Save dialog offers **Copy JSON to clipboard**.
 
-The copied JSON is a complete v2 resource. It may contain server metadata (`resourceVersion`, `generation`, `creationTimestamp`, `uid`, `labels`, `annotations`). Commit it as is: the operator drops that metadata when it provisions the dashboard.
+The copied JSON is a complete v2 resource. Commit it as is.
 
 ### The common mistake: the "JSON Model" view
 
