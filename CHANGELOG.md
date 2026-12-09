@@ -7,10 +7,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
-### Fixed
-
-- Import the dashboards into Grafana when this chart is a subchart of a chart with its own `labels.common` template, such as the Observability Platform chart.
-
 ### Added
 
 - Show ServiceMonitors without a scrape pool and scrape pools without targets in the Alloy Metrics Targets dashboard.
@@ -18,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Fixed
 
+- Import the dashboards into Grafana when this chart is a subchart of a chart with its own `labels.common` template, such as the Observability Platform chart.
 - Show the cluster and the number of targets up for every job in the Targets status table of the Alloy Metrics Targets dashboard.
 
 ## [4.36.0] - 2026-12-02
