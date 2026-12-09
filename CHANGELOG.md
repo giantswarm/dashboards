@@ -7,10 +7,35 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [4.36.1] - 2026-12-09
+
+### Added
+
+- Show ServiceMonitors without a scrape pool and scrape pools without targets in the Alloy Metrics Targets dashboard.
+- Show a summary of missing and down targets at the top of the Alloy Metrics Targets dashboard.
+
+### Fixed
+
+- Import the dashboards into Grafana when this chart is a subchart of a chart with its own `labels.common` template, such as the Observability Platform chart.
+- Show the cluster and the number of targets up for every job in the Targets status table of the Alloy Metrics Targets dashboard.
+
+## [4.36.0] - 2026-12-02
+
+### Fixed
+
+- Show data on public dashboards when metrics carry no `cluster_id` or `installation` label, as on the Standalone Observability Platform.
+
+### Changed
+
+- Update actions/create-github-app-token to v3.4.0 (giantswarm/dashboards#1051)
+
+## [4.35.0] - 2026-11-17
+
 ### Added
 
 - Add README instructions to change a dashboard that Grafana shows as managed by the observability-operator.
 - Add `<capability>.enabled` values to toggle each dashboard capability.
+- Add `global.organizations.include` and `global.organizationMap` values to filter and rename dashboard organizations.
 
 ### Fixed
 
@@ -1865,7 +1890,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - Add public grafana dashboards.
 
-[Unreleased]: https://github.com/giantswarm/dashboards/compare/v4.34.0...HEAD
+[Unreleased]: https://github.com/giantswarm/dashboards/compare/v4.36.1...HEAD
+[4.36.1]: https://github.com/giantswarm/dashboards/compare/v4.36.0...v4.36.1
+[4.36.0]: https://github.com/giantswarm/dashboards/compare/v4.35.0...v4.36.0
+[4.35.0]: https://github.com/giantswarm/dashboards/compare/v4.34.0...v4.35.0
 [4.34.0]: https://github.com/giantswarm/dashboards/compare/v4.33.0...v4.34.0
 [4.33.0]: https://github.com/giantswarm/dashboards/compare/v4.32.0...v4.33.0
 [4.32.0]: https://github.com/giantswarm/dashboards/compare/v4.31.0...v4.32.0

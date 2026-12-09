@@ -44,3 +44,19 @@ make check-dashboard-schema
 ```
 
 If a dashboard is rejected, re-export it with **Export as code** as described above.
+
+## Dashboards must work without Giant Swarm-specific labels
+
+Public dashboards (the ones under a `Shared Org` directory) also ship with the Standalone Observability Platform, where metrics and logs may not carry Giant Swarm's `cluster_id` or `installation` labels. They must still show data there.
+
+When a label is missing, a variable built from its values has no options and resolves to an empty string, and `cluster_id=~""` matches series without the label. So when you filter on these labels:
+
+- use a variable, never a fixed value such as `cluster_id="my-cluster"`;
+- use `=~` for multi-value variables and variables with an **All** option, not `=`;
+- leave a variable's custom **All** value empty, or set it to `.*`, never `.+`.
+
+The `check-dashboard-labels` check enforces this on every pull request that touches dashboards. You can run it locally:
+
+```sh
+make check-dashboard-labels
+```
