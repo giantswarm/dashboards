@@ -1,0 +1,19 @@
+# The observability-operator imports only ConfigMaps labelled app.giantswarm.io/kind: dashboard.
+# This catches a removed label, not a helper-name clash with a parent chart: that only shows
+# when the chart renders as a subchart.
+suite: dashboard labels
+templates:
+  - charts/*/templates/configmap-dashboards.yaml
+release:
+  name: dashboards
+  namespace: monitoring
+tests:
+
+  - it: labels every dashboard for the observability-operator
+    template: charts/observability/templates/configmap-dashboards.yaml
+    documentIndex: 0
+    asserts:
+      - exists:
+          path: items[?(@.metadata.labels["app.giantswarm.io/kind"] == "dashboard")]
+      - notExists:
+          path: items[?(@.metadata.labels["app.giantswarm.io/kind"] != "dashboard")]
