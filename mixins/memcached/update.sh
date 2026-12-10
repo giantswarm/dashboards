@@ -26,7 +26,7 @@ dashboard_file="dashboards_out/memcached-overview.json"
 # Set a human-readable uid for the dashboard
 jq '.uid = "memcached-overview"' "$dashboard_file" > "$dashboard_file.out" && mv "$dashboard_file.out" "$dashboard_file"
 # Set tags
-jq '.tags = ["owner:team-atlas", "topic:observability", "mixin"]' "$dashboard_file" > "$dashboard_file.out" && mv "$dashboard_file.out" "$dashboard_file"
+jq '.tags = ["owner:team-moose", "topic:observability", "mixin"]' "$dashboard_file" > "$dashboard_file.out" && mv "$dashboard_file.out" "$dashboard_file"
 # Update refresh interval
 jq '.refresh = "5m"' "$dashboard_file" > "$dashboard_file.out" && mv "$dashboard_file.out" "$dashboard_file"
 
