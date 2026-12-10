@@ -75,6 +75,8 @@ jobs:
       REPO: ${{ github.repository }}
       PR: ${{ github.event.pull_request.number }}
       VALIDATE_FRAGMENT: ${{ needs.validate-dashboards.outputs.fragment }}
+      VALIDATE_RESULT: ${{ needs.validate-dashboards.result }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
     - name: Upsert dashboard-checks comment
       run: |
@@ -85,6 +87,13 @@ jobs:
           body+='## ❌ Dashboard checks failed'$'\n\n'
           [ -n "$VALIDATE_FRAGMENT" ] && body+="$VALIDATE_FRAGMENT"$'\n\n'
           body+='_These checks are failing. Fix the issues above and push again._'
+        elif [ "$VALIDATE_RESULT" = "failure" ]; then
+          # The job failed before the script listed any problems (checkout,
+          # token or script error): say so instead of treating it as clean.
+          body+="$marker"$'\n'
+          body+='## ❌ Dashboard checks failed'$'\n\n'
+          body+="### Owner / uid — \`validate-dashboards\`"$'\n\n'
+          body+="The check failed before it could list any problems. See the job log: $RUN_URL"
         fi
 
         # Find a previous sticky comment by its hidden marker.
@@ -99,6 +108,9 @@ jobs:
             gh api -X POST "repos/$REPO/issues/$PR/comments" -f body="$body" >/dev/null
             echo "Created dashboard-checks comment."
           fi
+        elif [ "$VALIDATE_RESULT" != "success" ]; then
+          # Cancelled or skipped: no verdict, so leave any previous comment.
+          echo "validate-dashboards result is '$VALIDATE_RESULT'; left the comment as it is."
         elif [ -n "$existing" ]; then
           gh api -X DELETE "repos/$REPO/issues/comments/$existing" >/dev/null
           echo "Checks clean — removed previous dashboard-checks comment."
