@@ -28,6 +28,10 @@ git clone --depth 1 "$github_repo" "$github_repo_directory"
 cd "$github_repo_directory"
 mapfile -t teams < <(find repositories -name 'team*.yaml' -printf '%f\n' | cut -d. -f1)
 cd -
+if [ "${#teams[@]}" -eq 0 ]; then
+    echo "No team files (repositories/team*.yaml) found in giantswarm/github, cannot check owners." >&2
+    exit 1
+fi
 printf "Found %d teams:\n" "${#teams[@]}"
 printf " - %s\n" "${teams[@]}"
 
@@ -84,7 +88,9 @@ while read -r dashboardFile; do
         fi
       done
       if [ "${#invalid_owner[@]}" -ne 0 ]; then
-          record "Owner team(s) invalid: ${invalid_owner[*]}"
+          # Quote each name, so an empty one (a bare "owner:" tag) shows.
+          names=$(printf "'%s', " "${invalid_owner[@]}")
+          record "Owner team(s) invalid: ${names%, }"
           continue
       fi
     else

@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Fixed
 
-- Make the dashboard validation accept only exact team names in `owner:` tags, so `owner:moose` or `owner:team-moo` no longer pass, and name the invalid team in the error.
+- Make the dashboard validation accept only exact team names in `owner:` tags, so `owner:moose` or `owner:team-moo` no longer pass, name the invalid teams in quotes in the error, and stop with a clear error when no team files are found.
 
 ## [4.36.1] - 2026-12-09
 
