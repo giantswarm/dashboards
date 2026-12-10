@@ -4,7 +4,7 @@ local stdlib = import 'stdlib.jsonnet';
 stdlib.dashboard(
   'Grafana Analytics',
   'grafana-analytics',
-  ['owner:team-atlas'],
+  ['owner:team-moose'],
   time_from='now-7d',
 )
 
