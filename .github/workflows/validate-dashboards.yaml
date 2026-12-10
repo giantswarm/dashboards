@@ -77,6 +77,9 @@ jobs:
       VALIDATE_FRAGMENT: ${{ needs.validate-dashboards.outputs.fragment }}
       VALIDATE_RESULT: ${{ needs.validate-dashboards.result }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      # Fork and Dependabot PRs get no secrets and a read-only token, so the
+      # validate job fails at minting and a comment can't be posted anyway.
+      CAN_COMMENT: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]' }}
     steps:
     - name: Upsert dashboard-checks comment
       run: |
@@ -87,17 +90,16 @@ jobs:
           body+='## ❌ Dashboard checks failed'$'\n\n'
           [ -n "$VALIDATE_FRAGMENT" ] && body+="$VALIDATE_FRAGMENT"$'\n\n'
           body+='_These checks are failing. Fix the issues above and push again._'
-        elif [ "$VALIDATE_RESULT" = "failure" ]; then
+        elif [ "$VALIDATE_RESULT" = "failure" ] && [ "$CAN_COMMENT" = "true" ]; then
           # The job failed before the script listed any problems (checkout,
           # token or script error): say so instead of treating it as clean.
           body+="$marker"$'\n'
-          body+='## ❌ Dashboard checks failed'$'\n\n'
-          body+="### Owner / uid — \`validate-dashboards\`"$'\n\n'
-          body+="The check failed before it could list any problems. See the job log: $RUN_URL"
+          body+='## ❌ Dashboard checks could not run'$'\n\n'
+          body+="The \`validate-dashboards\` job failed before it checked any dashboard, for example in checkout or token minting. See the job log, and re-run the job if the cause was temporary: $RUN_URL"
         fi
 
         # Find a previous sticky comment by its hidden marker.
-        existing="$(gh api "repos/$REPO/issues/$PR/comments" \
+        existing="$(gh api --paginate "repos/$REPO/issues/$PR/comments" \
           --jq ".[] | select(.body | startswith(\"$marker\")) | .id" | head -n1)"
 
         if [ -n "$body" ]; then
