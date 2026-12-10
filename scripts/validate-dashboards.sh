@@ -6,9 +6,19 @@
 #
 # It won't change any files, and does not require any extra argument. Just run it from the root of the repository, then check its logs and return value.
 #
-# The list of problem dashboards is printed between BEGIN_DASHBOARD_PROBLEMS /
-# END_DASHBOARD_PROBLEMS markers so CI can extract a concise summary.
+# The list of problem dashboards, or the setup error that stopped the check, is
+# printed between BEGIN_DASHBOARD_PROBLEMS / END_DASHBOARD_PROBLEMS markers so
+# CI can extract a concise summary.
 set -eu
+
+# Stop on a setup error. The message goes inside the markers, so CI reports it
+# on the pull request instead of treating the run as clean.
+setup_failure() {
+    echo "BEGIN_DASHBOARD_PROBLEMS"
+    echo "- $1"
+    echo "END_DASHBOARD_PROBLEMS"
+    exit 1
+}
 
 # List of files to exclude
 excludes=( "values.schema.json" )
@@ -24,16 +34,13 @@ else
 fi
 github_repo_directory="$(mktemp -d -t validate-dashboards.XXXXXXXXXX)"
 trap 'rm -rf "$github_repo_directory"' EXIT
-git clone --depth 1 "$github_repo" "$github_repo_directory"
+git clone --depth 1 "$github_repo" "$github_repo_directory" ||
+    setup_failure 'Could not clone giantswarm/github, cannot check owners. See the job log.'
 cd "$github_repo_directory"
 mapfile -t teams < <(find repositories -name 'team*.yaml' -printf '%f\n' | cut -d. -f1)
 cd -
 if [ "${#teams[@]}" -eq 0 ]; then
-    # Inside the markers, so CI reports it on the pull request.
-    echo "BEGIN_DASHBOARD_PROBLEMS"
-    echo '- No team files (`repositories/team*.yaml`) found in giantswarm/github, cannot check owners.'
-    echo "END_DASHBOARD_PROBLEMS"
-    exit 1
+    setup_failure 'No team files (`repositories/team*.yaml`) found in giantswarm/github, cannot check owners.'
 fi
 printf "Found %d teams:\n" "${#teams[@]}"
 printf " - %s\n" "${teams[@]}"
