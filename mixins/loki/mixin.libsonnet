@@ -1,7 +1,7 @@
 (import 'loki-mixin/mixin-ssd.libsonnet') + {
   _config+:: {
     tags: [
-      'owner:team-atlas',
+      'owner:team-moose',
       'topic:observability',
       'component:loki',
     ],

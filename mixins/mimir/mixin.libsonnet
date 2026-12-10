@@ -1,7 +1,7 @@
 (import 'mimir-mixin/mixin.libsonnet') + {
   _config+:: {
     tags: [
-      'owner:team-atlas',
+      'owner:team-moose',
       'topic:observability',
       'component:mimir',
     ],

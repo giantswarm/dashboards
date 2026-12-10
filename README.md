@@ -80,7 +80,7 @@ This will most likely be moved to CI later but until it is you can run it like t
 make lint-dashboards
 ```
 
-If you need help with the tool or its output, please contact @team-atlas.
+If you need help with the tool or its output, please contact @team-moose.
 
 ## Grafana Cloud dashboards
 
