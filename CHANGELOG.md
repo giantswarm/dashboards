@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [4.37.0] - 2026-12-10
+
 ### Changed
 
 - Tag the dashboards Team Atlas owned with `owner:team-moose`, as Team Moose took over Team Atlas's work. The `owner:team-atlas` tag no longer passes the dashboard validation.
@@ -1901,7 +1903,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - Add public grafana dashboards.
 
-[Unreleased]: https://github.com/giantswarm/dashboards/compare/v4.36.1...HEAD
+[Unreleased]: https://github.com/giantswarm/dashboards/compare/v4.37.0...HEAD
+[4.37.0]: https://github.com/giantswarm/dashboards/compare/v4.36.1...v4.37.0
 [4.36.1]: https://github.com/giantswarm/dashboards/compare/v4.36.0...v4.36.1
 [4.36.0]: https://github.com/giantswarm/dashboards/compare/v4.35.0...v4.36.0
 [4.35.0]: https://github.com/giantswarm/dashboards/compare/v4.34.0...v4.35.0
