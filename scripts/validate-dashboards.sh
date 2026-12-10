@@ -26,10 +26,19 @@ github_repo_directory="$(mktemp -d -t validate-dashboards.XXXXXXXXXX)"
 trap 'rm -rf "$github_repo_directory"' EXIT
 git clone --depth 1 "$github_repo" "$github_repo_directory"
 cd "$github_repo_directory"
-mapfile teams < <(find repositories -name 'team*.yaml' -printf '%f\n' | cut -d. -f1)
+mapfile -t teams < <(find repositories -name 'team*.yaml' -printf '%f\n' | cut -d. -f1)
 cd -
 printf "Found %d teams:\n" "${#teams[@]}"
-printf " - %s" "${teams[@]}"
+printf " - %s\n" "${teams[@]}"
+
+# Return success when the argument is exactly one of the team names.
+is_team() {
+    local t
+    for t in "${teams[@]}"; do
+        [ "$t" = "$1" ] && return 0
+    done
+    return 1
+}
 
 # Check all dashboards
 failures=0
@@ -70,12 +79,12 @@ while read -r dashboardFile; do
       for owner in $owners; do
         team="${owner#owner:}"
         # Check if owner tag matches a team name
-        if [[ ! "${teams[*]}" =~ ${team} ]]; then
+        if ! is_team "$team"; then
             invalid_owner+=("$team")
         fi
       done
       if [ "${#invalid_owner[@]}" -ne 0 ]; then
-          record "Owner team(s) invalid: ${team[*]}"
+          record "Owner team(s) invalid: ${invalid_owner[*]}"
           continue
       fi
     else
