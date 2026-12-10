@@ -13,7 +13,7 @@ The "public" ones are accessible by the customer, and the "private" ones are onl
 
 Dashboards are organized into **capability-based sub-charts**, each containing dashboards owned by the responsible team:
 
-- [`helm/dashboards/charts/observability`](helm/dashboards/charts/observability) - Observability (Team Atlas)
+- [`helm/dashboards/charts/observability`](helm/dashboards/charts/observability) - Observability (Team Moose)
 - [`helm/dashboards/charts/kubernetes`](helm/dashboards/charts/kubernetes) - Kubernetes (Team Tenet)
 - [`helm/dashboards/charts/cloud`](helm/dashboards/charts/cloud) - Cloud (Team Phoenix)
 - [`helm/dashboards/charts/security`](helm/dashboards/charts/security) - Security (Team Shield)
@@ -80,7 +80,7 @@ This will most likely be moved to CI later but until it is you can run it like t
 make lint-dashboards
 ```
 
-If you need help with the tool or its output, please contact @team-moose.
+If you need help with the tool or its output, please contact @giantswarm/team-moose.
 
 ## Grafana Cloud dashboards
 
