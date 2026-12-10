@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Changed
 
 - Tag the dashboards Team Atlas owned with `owner:team-moose`, as Team Moose took over Team Atlas's work. The `owner:team-atlas` tag no longer passes the dashboard validation.
+- Set the `io.giantswarm.application.team` annotation of the `dashboards` chart and its `observability` sub-chart to `moose`.
 
 ## [4.36.1] - 2026-12-09
 
