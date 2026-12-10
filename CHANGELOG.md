@@ -12,6 +12,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Tag the dashboards Team Atlas owned with `owner:team-moose`, as Team Moose took over Team Atlas's work. The `owner:team-atlas` tag no longer passes the dashboard validation.
 - Set the `io.giantswarm.application.team` annotation of the `dashboards` chart and its `observability` sub-chart to `moose`.
 
+### Fixed
+
+- Make the dashboard validation accept only exact team names in `owner:` tags, so `owner:moose` or `owner:team-moo` no longer pass, name the invalid teams in quotes in the error, and stop with a clear error when no team files are found.
+
 ## [4.36.1] - 2026-12-09
 
 ### Added
