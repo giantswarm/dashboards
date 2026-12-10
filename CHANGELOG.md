@@ -18,6 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - Import the dashboards into Grafana when this chart is a subchart of a chart with its own `labels.common` template, such as the Observability Platform chart.
 - Show the cluster and the number of targets up for every job in the Targets status table of the Alloy Metrics Targets dashboard.
+- SLOs / Reporting dashboard: draw the uptime charts from the SLOs' recorded 30-day error ratio so they no longer time out on large installations, compute the uptime tiles over the selected time range, show four decimals instead of rounding to 100.00%, and name the Kubernetes API Server series correctly.
 
 ## [4.36.0] - 2026-12-02
 
