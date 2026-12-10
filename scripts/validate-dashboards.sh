@@ -29,7 +29,10 @@ cd "$github_repo_directory"
 mapfile -t teams < <(find repositories -name 'team*.yaml' -printf '%f\n' | cut -d. -f1)
 cd -
 if [ "${#teams[@]}" -eq 0 ]; then
-    echo "No team files (repositories/team*.yaml) found in giantswarm/github, cannot check owners." >&2
+    # Inside the markers, so CI reports it on the pull request.
+    echo "BEGIN_DASHBOARD_PROBLEMS"
+    echo '- No team files (`repositories/team*.yaml`) found in giantswarm/github, cannot check owners.'
+    echo "END_DASHBOARD_PROBLEMS"
     exit 1
 fi
 printf "Found %d teams:\n" "${#teams[@]}"
