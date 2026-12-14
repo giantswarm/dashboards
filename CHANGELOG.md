@@ -7,6 +7,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [4.37.0] - 2026-12-10
+
+### Changed
+
+- Tag the dashboards Team Atlas owned with `owner:team-moose`, as Team Moose took over Team Atlas's work. The `owner:team-atlas` tag no longer passes the dashboard validation.
+- Set the `io.giantswarm.application.team` annotation of the `dashboards` chart and its `observability` sub-chart to `moose`.
+
+### Fixed
+
+- Make the dashboard validation accept only exact team names in `owner:` tags, so `owner:moose` or `owner:team-moo` no longer pass, name the invalid teams in quotes in the error, and stop with a clear error when no team files are found.
+- Report a dashboard validation that fails before it can list problems on the pull request, instead of removing the checks comment as if everything passed.
+
 ## [4.36.1] - 2026-12-09
 
 ### Added
@@ -18,6 +30,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - Import the dashboards into Grafana when this chart is a subchart of a chart with its own `labels.common` template, such as the Observability Platform chart.
 - Show the cluster and the number of targets up for every job in the Targets status table of the Alloy Metrics Targets dashboard.
+- SLOs / Reporting dashboard: draw the uptime charts from the SLOs' recorded 30-day error ratio so they no longer time out on large installations, compute the uptime tiles over the selected time range, show four decimals instead of rounding to 100.00%, and name the Kubernetes API Server series correctly.
 
 ## [4.36.0] - 2026-12-02
 
@@ -27,6 +40,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Changed
 
+- Envoy Gateway control plane dashboard: drop the `watchable_depth` panel and build the variables from `watchable_subscribe_total`, as the metric was removed in Envoy Gateway v1.10.
 - Update actions/create-github-app-token to v3.4.0 (giantswarm/dashboards#1051)
 
 ## [4.35.0] - 2026-11-17
@@ -1890,7 +1904,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - Add public grafana dashboards.
 
-[Unreleased]: https://github.com/giantswarm/dashboards/compare/v4.36.1...HEAD
+[Unreleased]: https://github.com/giantswarm/dashboards/compare/v4.37.0...HEAD
+[4.37.0]: https://github.com/giantswarm/dashboards/compare/v4.36.1...v4.37.0
 [4.36.1]: https://github.com/giantswarm/dashboards/compare/v4.36.0...v4.36.1
 [4.36.0]: https://github.com/giantswarm/dashboards/compare/v4.35.0...v4.36.0
 [4.35.0]: https://github.com/giantswarm/dashboards/compare/v4.34.0...v4.35.0

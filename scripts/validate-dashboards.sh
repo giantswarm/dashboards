@@ -6,9 +6,19 @@
 #
 # It won't change any files, and does not require any extra argument. Just run it from the root of the repository, then check its logs and return value.
 #
-# The list of problem dashboards is printed between BEGIN_DASHBOARD_PROBLEMS /
-# END_DASHBOARD_PROBLEMS markers so CI can extract a concise summary.
+# The list of problem dashboards, or the setup error that stopped the check, is
+# printed between BEGIN_DASHBOARD_PROBLEMS / END_DASHBOARD_PROBLEMS markers so
+# CI can extract a concise summary.
 set -eu
+
+# Stop on a setup error. The message goes inside the markers, so CI reports it
+# on the pull request instead of treating the run as clean.
+setup_failure() {
+    echo "BEGIN_DASHBOARD_PROBLEMS"
+    echo "- $1"
+    echo "END_DASHBOARD_PROBLEMS"
+    exit 1
+}
 
 # List of files to exclude
 excludes=( "values.schema.json" )
@@ -24,12 +34,25 @@ else
 fi
 github_repo_directory="$(mktemp -d -t validate-dashboards.XXXXXXXXXX)"
 trap 'rm -rf "$github_repo_directory"' EXIT
-git clone --depth 1 "$github_repo" "$github_repo_directory"
+git clone --depth 1 "$github_repo" "$github_repo_directory" ||
+    setup_failure 'Could not clone giantswarm/github, cannot check owners. See the job log.'
 cd "$github_repo_directory"
-mapfile teams < <(find repositories -name 'team*.yaml' -printf '%f\n' | cut -d. -f1)
+mapfile -t teams < <(find repositories -name 'team*.yaml' -printf '%f\n' | cut -d. -f1)
 cd -
+if [ "${#teams[@]}" -eq 0 ]; then
+    setup_failure 'No team files (`repositories/team*.yaml`) found in giantswarm/github, cannot check owners.'
+fi
 printf "Found %d teams:\n" "${#teams[@]}"
-printf " - %s" "${teams[@]}"
+printf " - %s\n" "${teams[@]}"
+
+# Return success when the argument is exactly one of the team names.
+is_team() {
+    local t
+    for t in "${teams[@]}"; do
+        [ "$t" = "$1" ] && return 0
+    done
+    return 1
+}
 
 # Check all dashboards
 failures=0
@@ -70,12 +93,14 @@ while read -r dashboardFile; do
       for owner in $owners; do
         team="${owner#owner:}"
         # Check if owner tag matches a team name
-        if [[ ! "${teams[*]}" =~ ${team} ]]; then
+        if ! is_team "$team"; then
             invalid_owner+=("$team")
         fi
       done
       if [ "${#invalid_owner[@]}" -ne 0 ]; then
-          record "Owner team(s) invalid: ${team[*]}"
+          # Quote each name, so an empty one (a bare "owner:" tag) shows.
+          names=$(printf "'%s', " "${invalid_owner[@]}")
+          record "Owner team(s) invalid: ${names%, }"
           continue
       fi
     else

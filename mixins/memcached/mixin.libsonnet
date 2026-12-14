@@ -2,7 +2,7 @@
   _config+:: {
     // tags not included (yet)
     tags: [
-      'owner:team-atlas',
+      'owner:team-moose',
       'topic:observability',
       'mixin',
     ],
