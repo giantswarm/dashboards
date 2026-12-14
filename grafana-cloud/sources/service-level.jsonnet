@@ -24,7 +24,7 @@ local burnRateChart(title, queries) =
 stdlib.dashboard(
   'Service Level',
   'service-level',
-  ['owner:team-atlas'],
+  ['owner:team-moose'],
 )
 
 .addTemplates([

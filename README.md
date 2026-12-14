@@ -13,7 +13,7 @@ The "public" ones are accessible by the customer, and the "private" ones are onl
 
 Dashboards are organized into **capability-based sub-charts**, each containing dashboards owned by the responsible team:
 
-- [`helm/dashboards/charts/observability`](helm/dashboards/charts/observability) - Observability (Team Atlas)
+- [`helm/dashboards/charts/observability`](helm/dashboards/charts/observability) - Observability (Team Moose)
 - [`helm/dashboards/charts/kubernetes`](helm/dashboards/charts/kubernetes) - Kubernetes (Team Tenet)
 - [`helm/dashboards/charts/cloud`](helm/dashboards/charts/cloud) - Cloud (Team Phoenix)
 - [`helm/dashboards/charts/security`](helm/dashboards/charts/security) - Security (Team Shield)
@@ -67,7 +67,13 @@ To that end, we advise the following tags:
 - `component:component_name`: Name of the component this dashboard is about
 - `topic:topic`: The topic that this dashboard is about (observability, security, networking, kubernetes, ...)
 
-### Exporting dashboards from Grafana
+### Changing a dashboard
+
+This repository is the source of truth for the dashboards under `helm/dashboards`. The observability-operator provisions them into Grafana as **managed** dashboards:
+
+- Grafana shows a **Managed by: Kubectl** badge on each dashboard.
+- Grafana blocks saving the dashboard from the UI.
+- Each dashboard has a `giantswarm/dashboards` link button pointing to this repository.
 
 Dashboards must be committed as a **complete** v1 or v2 Grafana dashboard. See [Exporting dashboards from Grafana](CONTRIBUTING.md#exporting-dashboards-from-grafana) in `CONTRIBUTING.md` for the correct export procedure (use **Export as code**, preferably as a **V2 Resource**) and the common pitfall to avoid (the unimportable "JSON Model" view).
 
@@ -80,7 +86,7 @@ This will most likely be moved to CI later but until it is you can run it like t
 make lint-dashboards
 ```
 
-If you need help with the tool or its output, please contact @team-atlas.
+If you need help with the tool or its output, please contact @giantswarm/team-moose.
 
 ## Grafana Cloud dashboards
 
