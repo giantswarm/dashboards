@@ -13,10 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Fixed
 
-- Show the kube-proxy metrics of EKS clusters in the "Kubernetes / Kube Proxy" dashboard.
-- Show the 99th percentile latency of kube-proxy POST and GET requests to the Kubernetes API in the "Kubernetes / Kube Proxy" dashboard.
-- Apply the cluster and instance filters to every panel of the "Kubernetes / Kube Proxy" dashboard.
-- List only the kube-proxy pods of the selected clusters in the instance filter of the "Kubernetes / Kube Proxy" dashboard.
+- Fix the "Kubernetes / Kube Proxy" dashboard: show the kube-proxy metrics of EKS clusters, apply the cluster and instance filters to every panel, show the 99th percentile latency of POST and GET requests to the Kubernetes API, and list only the kube-proxy pods of the selected clusters in the instance filter.
 
 ## [4.37.0] - 2026-12-10
 
