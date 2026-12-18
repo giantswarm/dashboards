@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Link the per-node panels of the "Nodes Overview" dashboard and the Node column of the "Cluster Overview" table to the "Kubernetes / Compute Resources / Node (Pods)" dashboard, passing the datasource, cluster, node and time range.
+
 ## [4.37.1] - 2026-12-17
 
 ### Added
