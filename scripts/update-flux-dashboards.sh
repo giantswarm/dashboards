@@ -46,7 +46,7 @@ UPSTREAM_REPO="fluxcd/flux2-monitoring-example"
 UPSTREAM_PATH="monitoring/configs/dashboards"
 FLUX_REF="${1:-main}"
 
-TAGS='["flux","component:flux","topic:gitops","owner:team-honeybadger"]'
+TAGS='["flux","component:flux","topic:gitops","owner:team-octopus"]'
 
 # Flux controller deployment names, anchored. Workload clusters prefix them with
 # `flux-`. Used to tell Flux's pods apart from every other controller-runtime
