@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Link the per-node panels of the "Nodes Overview" dashboard and the Node column of the "Cluster Overview" table to the "Kubernetes / Compute Resources / Node (Pods)" dashboard, passing the datasource, cluster, node and time range.
+
 ### Changed
 
 - Tag the dashboards of the dissolved teams Cabbage, Honey Badger, Phoenix, Rocket and Tenet with `owner:team-octopus`, and the ones for cluster-autoscaler, Karpenter, net-exporter, network latency, k6 test results, etcd resource counts and the API audit with `owner:team-moose`. The old owner tags no longer pass the dashboard validation.
