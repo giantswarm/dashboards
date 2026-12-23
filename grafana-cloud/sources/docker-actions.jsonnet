@@ -4,7 +4,7 @@ local stdlib = import 'stdlib.jsonnet';
 stdlib.dashboard(
   'Docker Actions',
   'docker-actions',
-  ['owner:team-honeybadger'],
+  ['owner:team-octopus'],
   time_from='now-7d',
 )
 

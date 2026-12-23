@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Tag the dashboards of the dissolved teams Cabbage, Honey Badger, Phoenix, Rocket and Tenet with `owner:team-octopus`, and the ones for cluster-autoscaler, Karpenter, net-exporter, network latency, k6 test results, etcd resource counts and the API audit with `owner:team-moose`. The old owner tags no longer pass the dashboard validation.
+- Set the `io.giantswarm.application.team` annotation of the `app_platform`, `cloud`, `kubernetes` and `networking` sub-charts to `octopus`.
+
 ## [4.37.1] - 2026-12-17
 
 ### Added
