@@ -30,12 +30,8 @@ function tune_dashboard {
     sed -i 's/apiserver_request_slo_duration_seconds/apiserver_request_duration_seconds/g' "$dashboardFile"
     sed -i 's/apiserver_request_sli_duration_seconds/apiserver_request_duration_seconds/g' "$dashboardFile"
 
-    # Dashboard ownership.
-    case $(basename "${dashboardFile}") in
-        cluster-total.json|namespace-by-pod.json|namespace-by-workload.json|pod-total.json|workload-total.json|statefulset.json)
-            sed -i 's/"owner:team-.*"/"owner:team-tenet"/g' "${dashboardFile}"
-            ;;
-    esac
+    # Dashboard ownership, also in the links that find the other mixin dashboards by tag.
+    sed -i 's/"owner:team-[^"]*"/"owner:team-octopus"/g' "${dashboardFile}"
 }
 
 

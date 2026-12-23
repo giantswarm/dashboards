@@ -14,11 +14,13 @@ The "public" ones are accessible by the customer, and the "private" ones are onl
 Dashboards are organized into **capability-based sub-charts**, each containing dashboards owned by the responsible team:
 
 - [`helm/dashboards/charts/observability`](helm/dashboards/charts/observability) - Observability (Team Moose)
-- [`helm/dashboards/charts/kubernetes`](helm/dashboards/charts/kubernetes) - Kubernetes (Team Tenet)
-- [`helm/dashboards/charts/cloud`](helm/dashboards/charts/cloud) - Cloud (Team Phoenix)
+- [`helm/dashboards/charts/kubernetes`](helm/dashboards/charts/kubernetes) - Kubernetes (Team Octopus)
+- [`helm/dashboards/charts/cloud`](helm/dashboards/charts/cloud) - Cloud (Team Octopus)
 - [`helm/dashboards/charts/security`](helm/dashboards/charts/security) - Security (Team Shield)
-- [`helm/dashboards/charts/networking`](helm/dashboards/charts/networking) - Networking (Team Cabbage)
-- [`helm/dashboards/charts/app_platform`](helm/dashboards/charts/app_platform) - App Platform (Team Honeybadger)
+- [`helm/dashboards/charts/networking`](helm/dashboards/charts/networking) - Networking (Team Octopus)
+- [`helm/dashboards/charts/app_platform`](helm/dashboards/charts/app_platform) - App Platform (Team Octopus)
+
+The `owner:` tag of a dashboard names its actual owner. Some dashboards in the Team Octopus sub-charts belong to Team Moose.
 
 Each sub-chart renders only while `<capability>.enabled` is `true`, the default. Set `cloud.enabled: false` to drop the Cloud dashboards.
 
