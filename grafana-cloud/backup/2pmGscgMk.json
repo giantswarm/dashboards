@@ -10,10 +10,10 @@
     "url": "/d/2pmGscgMk/resource-usage",
     "expires": "0001-01-01T00:00:00Z",
     "created": "2020-05-14T16:04:17Z",
-    "updated": "2024-09-05T11:53:43Z",
-    "updatedBy": "Anonymous",
+    "updated": "2026-12-09T12:46:51Z",
+    "updatedBy": "puja@giantswarm.io",
     "createdBy": "Anonymous",
-    "version": 66,
+    "version": 67,
     "hasAcl": false,
     "isFolder": false,
     "apiVersion": "v0alpha1",
@@ -65,6 +65,7 @@
           "type": "prometheus",
           "uid": "000000006"
         },
+        "description": "Usage packages = ceil(max(vCPU/64, RAM/256 GiB)) summed over workload clusters. Smoothed with a rolling 1-day median (10m resolution) before rounding up, so short spikes such as extra nodes during rolling updates don't bump the package count; sustained growth shows up within a day. The stat shows the max over the selected range.",
         "fieldConfig": {
           "defaults": {
             "color": {
@@ -120,7 +121,7 @@
               "uid": "000000006"
             },
             "exemplar": true,
-            "expr": "ceil(\nsum(\naggregation:node:cpu_cores_total{customer=~\"$customer\",provider=~\"$provider\",cluster_id=~\"$cluster_id\",cluster_type=~\"tenant_cluster|workload_cluster\",pipeline=\"stable\"} / 64 \nunless aggregation:node:memory_memtotal_bytes_total{customer=~\"$customer\",provider=~\"$provider\",cluster_id=~\"$cluster_id\",cluster_type=~\"tenant_cluster|workload_cluster\",pipeline=\"stable\"} / 274877766206 \n> \naggregation:node:cpu_cores_total{customer=~\"$customer\",provider=~\"$provider\",cluster_id=~\"$cluster_id\",cluster_type=~\"tenant_cluster|workload_cluster\",pipeline=\"stable\"} / 64\nor \naggregation:node:memory_memtotal_bytes_total{customer=~\"$customer\",provider=~\"$provider\",cluster_id=~\"$cluster_id\",cluster_type=~\"tenant_cluster|workload_cluster\",pipeline=\"stable\"}/ 274877766206 )\nor on() vector(0)\n)",
+            "expr": "ceil(quantile_over_time(0.5, (\nsum(\naggregation:node:cpu_cores_total{customer=~\"$customer\",provider=~\"$provider\",cluster_id=~\"$cluster_id\",cluster_type=~\"tenant_cluster|workload_cluster\",pipeline=\"stable\"} / 64 \nunless aggregation:node:memory_memtotal_bytes_total{customer=~\"$customer\",provider=~\"$provider\",cluster_id=~\"$cluster_id\",cluster_type=~\"tenant_cluster|workload_cluster\",pipeline=\"stable\"} / 274877766206 \n> \naggregation:node:cpu_cores_total{customer=~\"$customer\",provider=~\"$provider\",cluster_id=~\"$cluster_id\",cluster_type=~\"tenant_cluster|workload_cluster\",pipeline=\"stable\"} / 64\nor \naggregation:node:memory_memtotal_bytes_total{customer=~\"$customer\",provider=~\"$provider\",cluster_id=~\"$cluster_id\",cluster_type=~\"tenant_cluster|workload_cluster\",pipeline=\"stable\"}/ 274877766206 )\nor on() vector(0)\n)[1d:10m]))",
             "hide": false,
             "interval": "",
             "legendFormat": "",
@@ -135,6 +136,7 @@
           "type": "prometheus",
           "uid": "000000006"
         },
+        "description": "Usage packages = ceil(max(vCPU/64, RAM/256 GiB)) summed over non-KVM workload clusters, plus the whole KVM control plane (each part rounded up separately). Smoothed with a rolling 1-day median (10m resolution) before rounding up, so short spikes such as extra nodes during rolling updates don't bump the package count; sustained growth shows up within a day. The stat shows the max over the selected range.",
         "fieldConfig": {
           "defaults": {
             "color": {
@@ -186,7 +188,7 @@
         "targets": [
           {
             "exemplar": true,
-            "expr": "ceil(sum(aggregation:node:memory_memtotal_bytes_total{customer=~\"$customer\",provider!=\"kvm\",cluster_id=~\"$cluster_id\",cluster_type=~\"tenant_cluster|workload_cluster\",pipeline=\"stable\"} / 274877766206 > aggregation:node:cpu_cores_total{customer=~\"$customer\",provider!=\"kvm\",cluster_id=~\"$cluster_id\",cluster_type=~\"tenant_cluster|workload_cluster\",pipeline=\"stable\"} / 64 or aggregation:node:cpu_cores_total{customer=~\"$customer\",provider!=\"kvm\",cluster_id=~\"$cluster_id\",cluster_type=~\"tenant_cluster|workload_cluster\",pipeline=\"stable\"} / 64) or on() vector(0)) + ceil(sum(aggregation:node:memory_memtotal_bytes_total{customer=~\"$customer\",provider=\"kvm\",cluster_id=~\"$cluster_id\",cluster_type=~\"control_plane|management_cluster\",pipeline=\"stable\"} / 274877766206 > aggregation:node:cpu_cores_total{customer=~\"$customer\",provider=\"kvm\",cluster_id=~\"$cluster_id\",cluster_type=~\"control_plane|management_cluster\",pipeline=\"stable\"} / 64 or aggregation:node:cpu_cores_total{customer=~\"$customer\",provider=\"kvm\",cluster_id=~\"$cluster_id\",cluster_type=~\"control_plane|management_cluster\",pipeline=\"stable\"} / 64) or on() vector(0))",
+            "expr": "ceil(quantile_over_time(0.5, (sum(aggregation:node:memory_memtotal_bytes_total{customer=~\"$customer\",provider!=\"kvm\",cluster_id=~\"$cluster_id\",cluster_type=~\"tenant_cluster|workload_cluster\",pipeline=\"stable\"} / 274877766206 > aggregation:node:cpu_cores_total{customer=~\"$customer\",provider!=\"kvm\",cluster_id=~\"$cluster_id\",cluster_type=~\"tenant_cluster|workload_cluster\",pipeline=\"stable\"} / 64 or aggregation:node:cpu_cores_total{customer=~\"$customer\",provider!=\"kvm\",cluster_id=~\"$cluster_id\",cluster_type=~\"tenant_cluster|workload_cluster\",pipeline=\"stable\"} / 64) or on() vector(0))[1d:10m])) + ceil(quantile_over_time(0.5, (sum(aggregation:node:memory_memtotal_bytes_total{customer=~\"$customer\",provider=\"kvm\",cluster_id=~\"$cluster_id\",cluster_type=~\"control_plane|management_cluster\",pipeline=\"stable\"} / 274877766206 > aggregation:node:cpu_cores_total{customer=~\"$customer\",provider=\"kvm\",cluster_id=~\"$cluster_id\",cluster_type=~\"control_plane|management_cluster\",pipeline=\"stable\"} / 64 or aggregation:node:cpu_cores_total{customer=~\"$customer\",provider=\"kvm\",cluster_id=~\"$cluster_id\",cluster_type=~\"control_plane|management_cluster\",pipeline=\"stable\"} / 64) or on() vector(0))[1d:10m]))",
             "hide": false,
             "interval": "",
             "legendFormat": "",
@@ -1759,7 +1761,7 @@
     "timezone": "",
     "title": "Resource Usage",
     "uid": "2pmGscgMk",
-    "version": 66,
+    "version": 67,
     "weekStart": ""
   }
 }
